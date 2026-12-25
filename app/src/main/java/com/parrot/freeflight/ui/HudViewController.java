@@ -457,12 +457,12 @@ public class HudViewController implements View.OnTouchListener, GestureDetector.
             this.gestureDetector.onTouchEvent(event);
             for (int i2 = 0; i2 < this.joysticks.length; i2++) {
                 JoystickBase joy = this.joysticks[i2];
-                if (joy != null && joy.processTouch(v, event)) {
-                    result = true;
+                if (joy != null) {
+                    joy.processTouch(v, event);
                 }
             }
         }
-        return result;
+        return true; // refusing a first touch would hide the rest of a double tap (flip)
     }
 
     public void onDestroy() {

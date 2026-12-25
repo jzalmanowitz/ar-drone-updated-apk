@@ -16,6 +16,10 @@ public class SplashActivity extends ParrotActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!isTaskRoot()) {
+            finish(); // the app is already open: go back to the screen it shows, which may be a flight
+            return;
+        }
         setContentView(R.layout.splash_screen);
     }
 
