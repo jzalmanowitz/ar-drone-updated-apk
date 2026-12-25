@@ -65,7 +65,7 @@ APKs you built yourself or got from someone you trust.
 - `link/`: the drone protocol in plain Java, with a simulated drone for the tests
 - `app/`: the Android app
 
-To try the app without a drone, start the simulator and a debug build in the Android emulator. The emulator must use
+To try the app without a drone, start the simulator and run the app in the Android emulator. The emulator must use
 other ports than the drone, for example `emulator -port 5580`:
 
     gradle :link:testClasses

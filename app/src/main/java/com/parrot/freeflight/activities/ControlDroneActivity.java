@@ -1,5 +1,6 @@
 package com.parrot.freeflight.activities;
 
+import androidx.core.content.ContextCompat;
 import android.content.Context;
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
@@ -222,7 +223,8 @@ public class ControlDroneActivity extends ParrotActivity implements DeviceOrient
     }
 
     private void registerReceivers() {
-        registerReceiver(this.wifiSignalReceiver, new IntentFilter("android.net.wifi.RSSI_CHANGED"));
+        ContextCompat.registerReceiver(this, this.wifiSignalReceiver, new IntentFilter("android.net.wifi.RSSI_CHANGED"),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
         LocalBroadcastManager localBroadcastMgr = LocalBroadcastManager.getInstance(getApplicationContext());
         localBroadcastMgr.registerReceiver(this.videoRecordingStateReceiver, new IntentFilter(DroneControlService.VIDEO_RECORDING_STATE_CHANGED_ACTION));
         localBroadcastMgr.registerReceiver(this.droneEmergencyReceiver, new IntentFilter(DroneControlService.DRONE_EMERGENCY_STATE_CHANGED_ACTION));

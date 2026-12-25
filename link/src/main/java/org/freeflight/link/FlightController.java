@@ -1,6 +1,5 @@
 package org.freeflight.link;
 
-import java.util.Locale;
 
 /**
  * Pilot intent -> the REF and PCMD commands that go out every 25 ms.
@@ -161,10 +160,16 @@ public final class FlightController {
     }
 
     synchronized String pcmdArgs(boolean magneto) {
-        String args = String.format(Locale.US, "%d,%d,%d,%d,%d", flags,
-                Float.floatToIntBits(axes[AXIS_ROLL]), Float.floatToIntBits(axes[AXIS_PITCH]),
-                Float.floatToIntBits(axes[AXIS_GAZ]), Float.floatToIntBits(axes[AXIS_YAW]));
-        return magneto ? args + "," + Float.floatToIntBits(heading) + "," + Float.floatToIntBits(headingAccuracy)
-                : args;
+        // built by hand because this runs 40 times per second
+        StringBuilder args = new StringBuilder(80).append(flags)
+                .append(',').append(Float.floatToIntBits(axes[AXIS_ROLL]))
+                .append(',').append(Float.floatToIntBits(axes[AXIS_PITCH]))
+                .append(',').append(Float.floatToIntBits(axes[AXIS_GAZ]))
+                .append(',').append(Float.floatToIntBits(axes[AXIS_YAW]));
+        if (magneto) {
+            args.append(',').append(Float.floatToIntBits(heading))
+                    .append(',').append(Float.floatToIntBits(headingAccuracy));
+        }
+        return args.toString();
     }
 }

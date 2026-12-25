@@ -1,5 +1,6 @@
 package com.parrot.freeflight.receivers;
 
+import androidx.core.content.ContextCompat;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -27,7 +28,7 @@ public class MediaStorageReceiver extends BroadcastReceiver {
     }
 
     public void registerForEvents(Context context) {
-        context.registerReceiver(this, createIntentFilter());
+        ContextCompat.registerReceiver(context, this, createIntentFilter(), ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     public void unregisterFromEvents(Context context) {

@@ -1,5 +1,6 @@
 package com.parrot.freeflight.ui;
 
+import androidx.core.content.ContextCompat;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -34,8 +35,10 @@ public final class StatusBar {
 
     public void startUpdating() {
         updateTime();
-        this.activity.registerReceiver(this.mBatInfoReceiver, new IntentFilter("android.intent.action.BATTERY_CHANGED"));
-        this.activity.registerReceiver(this.mTimeInfoReceiver, new IntentFilter("android.intent.action.TIME_TICK"));
+        ContextCompat.registerReceiver(this.activity, this.mBatInfoReceiver, new IntentFilter("android.intent.action.BATTERY_CHANGED"),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
+        ContextCompat.registerReceiver(this.activity, this.mTimeInfoReceiver, new IntentFilter("android.intent.action.TIME_TICK"),
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     public void stopUpdating() {

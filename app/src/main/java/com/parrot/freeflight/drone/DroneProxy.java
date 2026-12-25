@@ -54,7 +54,7 @@ public class DroneProxy implements DroneLink.Listener {
         DroneNetwork.useWifi(context);
         String id = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
         video = new VideoPipeline(context, frames, mediaListener);
-        link = new DroneLink(DroneEndpoints.get(context), id == null ? "freeflight" : id, this, video);
+        link = new DroneLink(DroneEndpoints.get(), id == null ? "freeflight" : id, this, video);
         link.flight().setMagnetoAllowed(magnetoEnabled);
         link.start();
     }

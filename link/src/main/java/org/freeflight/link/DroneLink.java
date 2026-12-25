@@ -536,12 +536,15 @@ public final class DroneLink {
                 s.connect(new InetSocketAddress(ep.host, ep.video), 2000);
                 s.setSoTimeout(3000);
                 PaveReader reader = new PaveReader(s.getInputStream());
+                boolean complete = false; // whether the sink got every frame since the last key frame
                 while (running) {
                     PaveReader.Frame f = reader.next();
                     if (f.h264) {
-                        H264.makeLowDelay(f);
                         onFrame();
-                        if (!videoPaused) {
+                        // The setup changes the video format, so earlier frames are not worth decoding.
+                        complete = ready && !videoPaused && (complete || f.keyFrame);
+                        if (complete) {
+                            H264.makeLowDelay(f);
                             sink.onH264(f);
                         }
                     }
@@ -574,7 +577,7 @@ public final class DroneLink {
                     YuvFrame f = decoder.decode(buf, packet.getLength());
                     if (f != null) {
                         onFrame();
-                        if (!videoPaused) {
+                        if (ready && !videoPaused) {
                             sink.onYuv(f);
                         }
                     }

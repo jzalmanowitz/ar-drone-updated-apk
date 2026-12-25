@@ -23,7 +23,8 @@ final class H264Decoder {
         new VideoFrames.Plane(), new VideoFrames.Plane(), new VideoFrames.Plane()};
     private MediaCodec codec;
     private Thread output;
-    private volatile boolean running;
+    /** The decoder whose output is wanted; the thread of a replaced one sees the change and ends. */
+    private volatile MediaCodec active;
     private volatile boolean failed;
     private volatile int decoded;
     private int queued;
@@ -99,8 +100,8 @@ final class H264Decoder {
         failed = false;
         queued = 0;
         decoded = 0;
-        running = true;
         final MediaCodec started = c;
+        active = c;
         output = new Thread(() -> outputLoop(started), "drone-video-out");
         output.start();
         return true;
@@ -126,7 +127,7 @@ final class H264Decoder {
     private void outputLoop(MediaCodec c) {
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         try {
-            while (running) {
+            while (active == c) {
                 int index = c.dequeueOutputBuffer(info, 20_000);
                 if (index < 0) {
                     continue;
@@ -149,7 +150,7 @@ final class H264Decoder {
                 c.releaseOutputBuffer(index, false);
             }
         } catch (RuntimeException e) {
-            if (running) {
+            if (active == c) {
                 Log.w(TAG, "Decoder output failed", e);
                 failures++;
                 failed = true;
@@ -177,7 +178,7 @@ final class H264Decoder {
     }
 
     synchronized void release() {
-        running = false;
+        active = null;
         if (output != null) {
             try {
                 output.join(1000);
