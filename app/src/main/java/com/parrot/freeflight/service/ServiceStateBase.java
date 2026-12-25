@@ -17,10 +17,6 @@ public abstract class ServiceStateBase {
 
     public abstract void onCommandFinished(DroneServiceCommand droneServiceCommand);
 
-    public abstract void pause();
-
-    public abstract void resume();
-
     public ServiceStateBase(DroneControlService context) {
         this.context = context;
     }
@@ -57,13 +53,5 @@ public abstract class ServiceStateBase {
 
     public void onDisconnected() {
         this.context.onDisconnected();
-    }
-
-    public void onPaused() {
-        this.context.onPaused();
-    }
-
-    public void onResumed() {
-        this.context.onResumed();
     }
 }

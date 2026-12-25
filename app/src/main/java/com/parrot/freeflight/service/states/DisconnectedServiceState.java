@@ -32,14 +32,4 @@ public class DisconnectedServiceState extends ServiceStateBase {
             }
         }
     }
-
-    @Override
-    public void resume() {
-        Log.w(getStateName(), "Can't resume while in disconnected state. Skipped.");
-    }
-
-    @Override
-    public void pause() {
-        Log.w(getStateName(), "Can't pause while in disconnected state. Skipped.");
-    }
 }

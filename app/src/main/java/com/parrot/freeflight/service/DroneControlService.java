@@ -13,7 +13,6 @@ import com.parrot.freeflight.drone.DroneProxy;
 import com.parrot.freeflight.drone.NavData;
 import com.parrot.freeflight.service.commands.DroneServiceCommand;
 import com.parrot.freeflight.service.states.DisconnectedServiceState;
-import com.parrot.freeflight.service.states.PausedServiceState;
 import com.parrot.freeflight.video.VideoPipeline;
 import org.freeflight.link.FlightController;
 
@@ -89,12 +88,13 @@ public class DroneControlService extends Service implements VideoPipeline.MediaL
         super.onDestroy();
     }
 
+    /** The flight screen is gone: hover now, land soon. Always runs, and always in the order of the calls. */
     public void pause() {
-        this.currState.pause();
+        this.workerHandler.post(this.droneProxy::doPause);
     }
 
     public void resume() {
-        this.currState.resume();
+        this.workerHandler.post(this.droneProxy::doResume);
         this.droneProxy.hover();
         setDeviceOrientation(0, 0);
     }
@@ -136,44 +136,34 @@ public class DroneControlService extends Service implements VideoPipeline.MediaL
         broadcast(new Intent(DRONE_CONNECTION_CHANGED_ACTION).putExtra(EXTRA_CONNECTION_STATE, "disconnected"));
     }
 
-    public void onPaused() {
-        Log.d(TAG, "Paused");
-    }
-
-    public void onResumed() {
-        Log.d(TAG, "Resumed");
-    }
-
     public void onConfigStateChanged() {
         broadcast(new Intent(DRONE_CONFIG_STATE_CHANGED_ACTION));
     }
 
     private void pollNavData() {
-        if (!(this.currState instanceof PausedServiceState)) {
-            NavData old = this.navData;
-            NavData now = this.droneProxy.readNavData();
-            this.navData = now;
-            if (now.emergencyState != old.emergencyState) {
-                onEmergencyStateChanged(now.emergencyState);
-            }
-            if (now.batteryStatus != old.batteryStatus) {
-                onBatteryStateChanged(now.batteryStatus);
-            }
-            if (now.recording != old.recording) {
-                onRecordChanged(now.recording);
-            }
-            if (now.cameraReady != old.cameraReady) {
-                onCameraReadyChanged(now.cameraReady);
-            }
-            if (now.recordReady != old.recordReady || now.recording != old.recording) {
-                onRecordReadyChanged(now.recordReady);
-            }
-            if (now.flying != old.flying) {
-                onFlyingChanged(now.flying);
-            }
-            if (now.initialized && !old.initialized) {
-                onDroneReady();
-            }
+        NavData old = this.navData;
+        NavData now = this.droneProxy.readNavData();
+        this.navData = now;
+        if (now.emergencyState != old.emergencyState) {
+            onEmergencyStateChanged(now.emergencyState);
+        }
+        if (now.batteryStatus != old.batteryStatus) {
+            onBatteryStateChanged(now.batteryStatus);
+        }
+        if (now.recording != old.recording) {
+            onRecordChanged(now.recording);
+        }
+        if (now.cameraReady != old.cameraReady) {
+            onCameraReadyChanged(now.cameraReady);
+        }
+        if (now.recordReady != old.recordReady || now.recording != old.recording) {
+            onRecordReadyChanged(now.recordReady);
+        }
+        if (now.flying != old.flying) {
+            onFlyingChanged(now.flying);
+        }
+        if (now.initialized && !old.initialized) {
+            onDroneReady();
         }
         this.workerHandler.postDelayed(this.poll, POLL_MS);
     }

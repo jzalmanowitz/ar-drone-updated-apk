@@ -14,8 +14,6 @@ import com.parrot.freeflight.service.DroneControlService;
 import com.parrot.freeflight.service.ServiceStateBase;
 import com.parrot.freeflight.service.commands.DisconnectCommand;
 import com.parrot.freeflight.service.commands.DroneServiceCommand;
-import com.parrot.freeflight.service.commands.PauseCommand;
-import com.parrot.freeflight.service.commands.ResumeCommand;
 
 public class ConnectedServiceState extends ServiceStateBase implements DroneProxyDisconnectedReceiverDelegate, DroneProxyConnectionFailedReceiverDelegate, DroneProxyConfigChangedReceiverDelegate {
     private LocalBroadcastManager bm;
@@ -61,16 +59,6 @@ public class ConnectedServiceState extends ServiceStateBase implements DroneProx
     }
 
     @Override
-    public void resume() {
-        startCommand(new ResumeCommand(this.context));
-    }
-
-    @Override
-    public void pause() {
-        startCommand(new PauseCommand(this.context));
-    }
-
-    @Override
     public void onToolConnectionFailed(int reason) {
         setState(new DisconnectedServiceState(this.context));
         onDisconnected();
@@ -88,12 +76,6 @@ public class ConnectedServiceState extends ServiceStateBase implements DroneProx
 
     @Override
     public void onCommandFinished(DroneServiceCommand command) {
-        if (command instanceof ResumeCommand) {
-            onResumed();
-        } else if (command instanceof PauseCommand) {
-            setState(new PausedServiceState(this.context));
-            onPaused();
-        }
     }
 
     @Override
