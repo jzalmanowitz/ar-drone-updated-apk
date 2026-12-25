@@ -49,6 +49,25 @@ public class DroneLinkTest extends LinkTestBase {
     }
 
     @Test
+    public void ignoresLateStickValuesOnceThePilotHasLeft() throws Exception {
+        open("2.4.8");
+        press();
+        await("flying", () -> link.navdata().isAirborne());
+        link.flight().setFlag(FlightController.FLAG_PROGRESSIVE, true);
+        link.flight().setAxis(FlightController.AXIS_PITCH, -0.8f);
+        await("steering", () -> drone.lastPcmd.startsWith("1,0,-1085485875"));
+        link.flight().setPiloted(false);
+        link.flight().setFlag(FlightController.FLAG_PROGRESSIVE, true);
+        link.flight().setAxis(FlightController.AXIS_PITCH, -0.8f);
+        await("hover", () -> drone.lastPcmd.startsWith("0,0,0,0,0"));
+        Thread.sleep(200);
+        assertTrue("still hovering", drone.lastPcmd.startsWith("0,0,0,0,0"));
+        link.flight().setPiloted(true);
+        link.flight().setAxis(FlightController.AXIS_YAW, 1f);
+        await("steering again", () -> drone.lastPcmd.startsWith("0,0,0,0,1065353216"));
+    }
+
+    @Test
     public void emergencyCutsAndNeedsTwoPressesToFlyAgain() throws Exception {
         open("2.4.8");
         press();

@@ -87,7 +87,6 @@ public class DroneProxy implements DroneLink.Listener {
         if (link == null) {
             return;
         }
-        link.flight().hover();
         link.setVideoPaused(true);
         video.stopRecording();
         handler.removeCallbacks(landWhenAway);
@@ -203,8 +202,8 @@ public class DroneProxy implements DroneLink.Listener {
         withLink(l -> l.flight().setFlag(flag, on));
     }
 
-    public void hover() {
-        withLink(l -> l.flight().hover());
+    public void setPiloted(boolean on) {
+        withLink(l -> l.flight().setPiloted(on));
     }
 
     public void setDeviceOrientation(int heading, int accuracy) {

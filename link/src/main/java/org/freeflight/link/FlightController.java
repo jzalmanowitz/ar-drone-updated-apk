@@ -20,6 +20,7 @@ public final class FlightController {
     static final long TAKEOFF_TIMEOUT_MS = 5000;
 
     /** Bits 18, 20, 22, 24 and 28 must always be set. */
+    private boolean piloted = true;
     private static final int REF_BASE = 0x11540000;
     private static final int REF_START = 1 << 9;
     private static final int REF_SELECT = 1 << 8;
@@ -39,14 +40,20 @@ public final class FlightController {
     private boolean landBlind;
     private long startTime;
 
+    /** While nobody is piloting, the drone hovers and late stick or tilt values are ignored. */
+    public synchronized void setPiloted(boolean on) {
+        piloted = on;
+        hover();
+    }
+
     public synchronized void setAxis(int axis, float value) {
-        if (axis >= 0 && axis < axes.length) {
+        if (piloted && axis >= 0 && axis < axes.length) {
             axes[axis] = Float.isNaN(value) ? 0 : Math.max(-1f, Math.min(1f, value));
         }
     }
 
     public synchronized void setFlag(int flag, boolean on) {
-        flags = on ? flags | (1 << flag) : flags & ~(1 << flag);
+        flags = on && piloted ? flags | (1 << flag) : flags & ~(1 << flag);
     }
 
     /** Drops all stick input, which makes the drone hold its position. */

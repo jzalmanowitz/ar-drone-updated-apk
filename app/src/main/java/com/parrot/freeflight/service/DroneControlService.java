@@ -90,12 +90,13 @@ public class DroneControlService extends Service implements VideoPipeline.MediaL
 
     /** The flight screen is gone: hover now, land soon. Always runs, and always in the order of the calls. */
     public void pause() {
+        this.droneProxy.setPiloted(false); // at once, whatever the worker is busy with
         this.workerHandler.post(this.droneProxy::doPause);
     }
 
     public void resume() {
         this.workerHandler.post(this.droneProxy::doResume);
-        this.droneProxy.hover();
+        this.droneProxy.setPiloted(true);
         setDeviceOrientation(0, 0);
     }
 

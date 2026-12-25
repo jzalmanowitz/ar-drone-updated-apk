@@ -27,7 +27,8 @@ For the first flight, read the checks below first.
 The app was tested against a simulated drone, not a real one. Before the first real take-off:
 
 1. With the drone on the floor, open the flight screen and check that the picture and the battery level appear.
-2. Press Emergency. The four lights on the drone should turn red. Press it again, or press Take off once, to clear it.
+2. Press Emergency. The four lights on the drone should turn red. Press Take off once to clear it; the drone does not
+   take off until you press it again.
 3. Take off outdoors or in a large room, about 1 m up, and try each direction gently. Land.
 4. While hovering low, leave the app with the home button. The drone should hover, then land after about 5 seconds.
 

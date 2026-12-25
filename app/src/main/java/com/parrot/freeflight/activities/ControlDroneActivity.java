@@ -263,11 +263,12 @@ public class ControlDroneActivity extends ParrotActivity implements DeviceOrient
     @Override
     public void onPause() {
         super.onPause();
-        if (this.view != null) {
-            this.view.onPause();
-        }
+        // First of all, because stopping the picture may have to wait for the graphics thread.
         if (this.droneControlService != null) {
             this.droneControlService.pause();
+        }
+        if (this.view != null) {
+            this.view.onPause();
         }
         unregisterReceivers();
         this.deviceOrientationManager.pause();
