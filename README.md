@@ -18,7 +18,10 @@ The app installs next to the original (`org.freeflight.revived`) and does not re
 
 1. Put the battery in and wait for the drone's wifi network, `ardrone_…` or `ardrone2_…`.
 2. Join it in the phone's wifi settings. Android will say the network has no internet: **choose to stay connected**.
-3. Open the app. "Piloting" becomes available once the drone answers.
+3. Recommended: turn mobile data off while flying. The app uses only wifi for the drone, so it does not strictly need
+   this, but some phones leave a wifi network without internet by themselves when they have mobile data (Samsung:
+   "Switch to mobile data" in the wifi settings), and that cuts the connection to the drone in flight.
+4. Open the app. "Piloting" becomes available once the drone answers.
 
 For the first flight, read the checks below first.
 
