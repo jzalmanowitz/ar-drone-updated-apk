@@ -15,7 +15,7 @@
     <string name="share_capit">SHARE</string>
     <string name="share">Share</string>
     <string name="of">of</string>
-    <string name="app_name">AR.FreeFlight</string>
+    <string name="app_name">AR.FreeFlight (Unofficial)</string>
     <string name="your_changes_will_be_applied_after_rebooting_drone">Your changes will be applied after rebooting the Ar.Drone!</string>
     <string name="quit_app_reboot_drone_connect_to_network">"\u0009- Quit application
 \u0009- Reboot your AR.Drone
@@ -220,4 +220,5 @@ Please connect a new one"</string>
     <string name="url_ardrone_website">http://ardrone.parrot.com/parrot-ar-drone/usa/</string>
     <string name="url_demostore">http://ardrone2.parrot.com/promo/getademo/</string>
     <string name="url_aa_register">http://ardrone2.parrot.com/promo/aa/</string>
+    <string name="unofficial_fix" translatable="false">UNOFFICIAL MODERN FIX</string>
 </resources>

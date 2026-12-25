@@ -9,7 +9,7 @@ are the original ones, recovered from the APK.
 
 ## Install
 
-1. Copy `release/AR.FreeFlight-3.0.1.apk` to the phone and open it. Android asks once for permission to install from that source.
+1. Copy `release/AR.FreeFlight-3.0.2.apk` to the phone and open it. Android asks once for permission to install from that source.
 2. Google Play Protect may warn that it does not know the developer. That is expected for an app outside the store.
 
 The app installs next to the original (`org.freeflight.revived`) and does not replace it.
@@ -88,3 +88,6 @@ other ports than the drone, for example `emulator -port 5580`:
 
 AR.Drone, AR.FreeFlight, and the original app's code and artwork belong to Parrot. This is an unofficial project for
 keeping existing drones usable and is not connected with Parrot.
+
+The pixel letters on the start screen use the font VT323, copyright 2011 The VT323 Project Authors, under the SIL Open
+Font License (`app/src/main/assets/fonts/vt323-OFL.txt`).

@@ -50,6 +50,11 @@ public class FontUtils {
     public static final class TYPEFACE {
         private static Typeface helvetica;
 
+        /** Letters made of visible pixels, by the VT323 Project Authors (SIL Open Font License). */
+        public static Typeface pixels(Context ctx) {
+            return Typeface.createFromAsset(ctx.getAssets(), "fonts/vt323.ttf");
+        }
+
         public static final Typeface Helvetica(Context ctx) {
             if (helvetica == null) {
                 helvetica = Typeface.createFromAsset(ctx.getAssets(), "fonts/helveticaneue-condensedbold.otf");

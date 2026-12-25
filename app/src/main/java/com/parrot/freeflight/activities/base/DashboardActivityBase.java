@@ -3,6 +3,7 @@ package com.parrot.freeflight.activities.base;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Looper;
 import android.util.Log;
@@ -14,6 +15,7 @@ import com.parrot.freeflight.R;
 import com.parrot.freeflight.receivers.MediaStorageReceiver;
 import com.parrot.freeflight.receivers.MediaStorageReceiverDelegate;
 import com.parrot.freeflight.ui.StatusBar;
+import com.parrot.freeflight.utils.FontUtils;
 
 @SuppressLint({"Registered"})
 public class DashboardActivityBase extends ParrotActivity implements View.OnClickListener, MediaStorageReceiverDelegate {
@@ -41,6 +43,13 @@ public class DashboardActivityBase extends ParrotActivity implements View.OnClic
         initUI();
         initListeners();
         initBroadcastReceivers();
+    }
+
+    @Override
+    protected void onPostCreate(Bundle savedInstanceState) {
+        super.onPostCreate(savedInstanceState); // gives every text the app's own font
+        TextView unofficial = findViewById(R.id.txtUnofficial);
+        unofficial.setTypeface(FontUtils.TYPEFACE.pixels(this), Typeface.BOLD);
     }
 
     private void initBroadcastReceivers() {
