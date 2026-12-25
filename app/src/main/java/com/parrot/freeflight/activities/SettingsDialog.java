@@ -25,6 +25,7 @@ import com.parrot.freeflight.receivers.DroneConfigChangedReceiver;
 import com.parrot.freeflight.receivers.DroneConfigChangedReceiverDelegate;
 import com.parrot.freeflight.service.DroneControlService;
 import com.parrot.freeflight.settings.ApplicationSettings;
+import com.parrot.freeflight.ui.ScreenEdges;
 import com.parrot.freeflight.ui.SettingsDialogDelegate;
 import com.parrot.freeflight.ui.SettingsViewController;
 import com.parrot.freeflight.ui.listeners.OnSeekChangedListener;
@@ -74,6 +75,14 @@ public class SettingsDialog extends DialogFragment implements CompoundButton.OnC
             this.delegate.prepareDialog(this);
         }
         getDialog().getWindow().setSoftInputMode(32);
+        ScreenEdges.fillDisplay(getDialog().getWindow());
+        ScreenEdges.hideSystemBars(getDialog().getWindow());
+        ScreenEdges.watch(v, (left, right) -> {
+            // the rows, not the page, so that the coloured bars reach the sides of the display
+            for (int i = 0; i < v.getChildCount(); i++) {
+                v.getChildAt(i).setPadding(left, 0, right, 0);
+            }
+        });
         return v;
     }
 

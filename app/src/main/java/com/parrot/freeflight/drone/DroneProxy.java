@@ -5,14 +5,15 @@ import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
-import android.util.Log;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import com.parrot.freeflight.utils.FlightLog;
 import com.parrot.freeflight.video.VideoFrames;
 import com.parrot.freeflight.video.VideoPipeline;
 import java.util.function.Consumer;
 import org.freeflight.link.DroneLink;
 import org.freeflight.link.DroneState;
 import org.freeflight.link.FlightController;
+import org.freeflight.link.FlightJournal;
 import org.freeflight.link.Navdata;
 
 /** Connects the app's screens and service to the drone link. */
@@ -21,7 +22,6 @@ public class DroneProxy implements DroneLink.Listener {
     public static final String DRONE_PROXY_CONNECTED_ACTION = "drone.proxy.connected.action";
     public static final String DRONE_PROXY_CONNECTION_FAILED_ACTION = "drone.proxy.connection.failed";
     public static final String DRONE_PROXY_DISCONNECTED_ACTION = "drone.proxy.disconnected.action";
-    private static final String TAG = "DroneProxy";
 
     /** How long the drone hovers after the pilot has left the flight screen before it lands. */
     private static final long LAND_WHEN_AWAY_MS = 5000;
@@ -34,6 +34,7 @@ public class DroneProxy implements DroneLink.Listener {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable landWhenAway = this::landWhenAway;
     private final VideoFrames frames = new VideoFrames();
+    private final FlightJournal journal = new FlightJournal(FlightLog::write);
     private volatile DroneLink link;
     private volatile VideoPipeline video;
     private volatile boolean magnetoEnabled;
@@ -47,6 +48,7 @@ public class DroneProxy implements DroneLink.Listener {
 
     private DroneProxy(Context context) {
         this.context = context;
+        FlightLog.open(context);
     }
 
     public synchronized void doConnect(VideoPipeline.MediaListener mediaListener) {
@@ -87,6 +89,7 @@ public class DroneProxy implements DroneLink.Listener {
         if (link == null) {
             return;
         }
+        FlightLog.write("App: flight controls off");
         link.setVideoPaused(true);
         video.stopRecording();
         handler.removeCallbacks(landWhenAway);
@@ -97,6 +100,7 @@ public class DroneProxy implements DroneLink.Listener {
     public synchronized void doResume() {
         handler.removeCallbacks(landWhenAway);
         if (link != null) {
+            FlightLog.write("App: flight controls on");
             link.setVideoPaused(false);
             DroneNetwork.setLowLatency(context, true);
         }
@@ -105,7 +109,7 @@ public class DroneProxy implements DroneLink.Listener {
     private void landWhenAway() {
         DroneLink l = link;
         if (l != null && (l.flight().isStartRequested() || l.navdata() != null && l.navdata().isAirborne())) {
-            Log.w(TAG, "The flight screen was left while flying: landing");
+            FlightLog.write("App: landing, because the flight screen was left while flying");
             l.flight().land();
         }
     }
@@ -118,6 +122,9 @@ public class DroneProxy implements DroneLink.Listener {
     @Override
     public void onReady() {
         // The service polls this together with the rest of the state.
+        withLink(l -> FlightLog.write("Connected to an AR.Drone " + l.droneFamily() + ", firmware "
+                + l.config("general:num_version_soft") + ", altitude limit " + l.config("control:altitude_max")
+                + " mm, outdoor " + l.config("control:outdoor")));
     }
 
     @Override
@@ -143,6 +150,7 @@ public class DroneProxy implements DroneLink.Listener {
             return result;
         }
         result.emergencyState = l.alertCode();
+        journal.update(n, result.emergencyState, l.flight().isStartRequested());
         result.initialized = l.isReady();
         result.numFrames = l.videoFrameCount();
         result.recording = v.isRecording();
@@ -185,11 +193,19 @@ public class DroneProxy implements DroneLink.Listener {
     }
 
     public void triggerTakeOff() {
-        withLink(l -> l.flight().takeOffOrLand(System.nanoTime() / 1_000_000));
+        withLink(l -> {
+            Navdata before = l.navdata();
+            l.flight().takeOffOrLand(System.nanoTime() / 1_000_000);
+            FlightLog.write("Pilot: " + (before != null && before.isEmergency() ? "clear the emergency"
+                    : l.flight().isStartRequested() ? "take off" : "land"));
+        });
     }
 
     public void triggerEmergency() {
-        withLink(l -> l.flight().emergency());
+        withLink(l -> {
+            l.flight().emergency();
+            FlightLog.write("Pilot: EMERGENCY button");
+        });
     }
 
     /** @param axis one of the FlightController.AXIS constants, value -1..1 */
@@ -239,6 +255,7 @@ public class DroneProxy implements DroneLink.Listener {
     /** @param direction 0 front, 1 back, 2 left, 3 right */
     public void flip(int direction) {
         withLink(l -> l.setConfig("control:flight_anim", FLIPS[direction]));
+        FlightLog.write("Pilot: flip " + direction);
     }
 
     public void switchCamera() {

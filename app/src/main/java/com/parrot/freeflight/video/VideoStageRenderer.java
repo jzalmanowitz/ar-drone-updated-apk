@@ -109,6 +109,18 @@ public class VideoStageRenderer implements GLSurfaceView.Renderer {
         }
     }
 
+    /** Places everything again after the margins have changed. Runs on the drawing thread. */
+    public void layoutAgain() {
+        if (this.screenWidth == 0) {
+            return; // not laid out for the first time yet
+        }
+        synchronized (this.sprites) {
+            for (Sprite sprite : this.sprites) {
+                sprite.surfaceChanged(null, this.screenWidth, this.screenHeight);
+            }
+        }
+    }
+
     @Override
     public void onSurfaceCreated(GL10 gl, EGLConfig config) {
         this.startTime = System.currentTimeMillis();

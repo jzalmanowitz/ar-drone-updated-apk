@@ -62,6 +62,8 @@ public class HudViewController implements View.OnTouchListener, GestureDetector.
     private float joypadOpacity = 1.0f;
     private JoystickBase[] joysticks = new JoystickBase[2];
     private int prevRemainingTime;
+    private int safeLeft;
+    private int safeRight;
     private VideoStageRenderer renderer;
     private Text txtAlert;
     private Text txtBatteryStatus;
@@ -189,6 +191,14 @@ public class HudViewController implements View.OnTouchListener, GestureDetector.
         if (this.glView != null) {
             this.glView.setRenderer(this.renderer);
             this.glView.setOnTouchListener(this);
+            ScreenEdges.watch(this.glView, (left, right) -> {
+                if (left != this.safeLeft || right != this.safeRight) {
+                    this.safeLeft = left;
+                    this.safeRight = right;
+                    Sprite.setSafeSides(left, right);
+                    this.glView.queueEvent(this.renderer::layoutAgain);
+                }
+            });
         }
     }
 

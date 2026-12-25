@@ -109,6 +109,11 @@ public class ControlDroneActivity extends ParrotActivity implements DeviceOrient
     private WifiSignalStrengthChangedReceiver wifiSignalReceiver;
 
     @Override
+    protected boolean handlesScreenEdges() {
+        return true;
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(null); // dialogs of an earlier process cannot be restored
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

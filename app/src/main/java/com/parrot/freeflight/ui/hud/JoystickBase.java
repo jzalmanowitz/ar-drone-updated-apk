@@ -108,11 +108,11 @@ public abstract class JoystickBase extends Sprite {
         this.activationRect = new RectF(rect);
         switch (this.alignment) {
             case BOTTOM_LEFT:
-                this.baseX = this.activationRect.left + (this.bg.width / 2.0f) + this.margin.left;
+                this.baseX = this.activationRect.left + (this.bg.width / 2.0f) + marginLeft();
                 this.baseY = (this.activationRect.bottom - (this.bg.height / 2.0f)) - this.margin.bottom;
                 break;
             case BOTTOM_RIGHT:
-                this.baseX = (this.activationRect.right - (this.bg.width / 2.0f)) - this.margin.right;
+                this.baseX = (this.activationRect.right - (this.bg.width / 2.0f)) - marginRight();
                 this.baseY = (this.activationRect.bottom - (this.bg.height / 2.0f)) - this.margin.bottom;
                 break;
             case BOTTOM_CENTER:

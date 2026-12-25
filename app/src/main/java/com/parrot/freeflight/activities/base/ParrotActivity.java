@@ -7,6 +7,7 @@ import androidx.fragment.app.FragmentActivity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import com.parrot.freeflight.ui.ScreenEdges;
 import com.parrot.freeflight.utils.FontUtils;
 
 @SuppressLint({"Registered"})
@@ -20,6 +21,12 @@ public class ParrotActivity extends FragmentActivity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.inflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        ScreenEdges.fillDisplay(getWindow());
+    }
+
+    /** Whether the screen itself keeps its controls away from the camera hole and the rounded corners. */
+    protected boolean handlesScreenEdges() {
+        return false;
     }
 
     @Override
@@ -27,16 +34,16 @@ public class ParrotActivity extends FragmentActivity {
         super.onPostCreate(savedInstanceState);
         View rootView = findViewById(android.R.id.content);
         FontUtils.applyFont((Context) this, (ViewGroup) rootView);
+        if (!handlesScreenEdges()) {
+            ScreenEdges.watch(rootView, (left, right) -> rootView.setPadding(left, 0, right, 0));
+        }
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+            ScreenEdges.hideSystemBars(getWindow());
         }
     }
 

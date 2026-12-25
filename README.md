@@ -9,7 +9,7 @@ are the original ones, recovered from the APK.
 
 ## Install
 
-1. Copy `release/AR.FreeFlight-3.0.0.apk` to the phone and open it. Android asks once for permission to install from that source.
+1. Copy `release/AR.FreeFlight-3.0.1.apk` to the phone and open it. Android asks once for permission to install from that source.
 2. Google Play Protect may warn that it does not know the developer. That is expected for an app outside the store.
 
 The app installs next to the original (`org.freeflight.revived`) and does not replace it.
@@ -27,8 +27,8 @@ For the first flight, read the checks below first.
 
 ### First-flight checks
 
-The app was tested in Android 14 and Android 17 emulators against simulated drones. It has not been tried with a real
-drone yet. Before the first real take-off:
+The app was tested in Android 14 and Android 17 emulators against simulated drones. With a real AR.Drone 2 and a real
+Android 17 phone, the connection and the live picture work; nobody has flown with it yet. Before the first take-off:
 
 1. With the drone on the floor, open the flight screen and check that the picture and the battery level appear.
 2. Press Emergency. The four lights on the drone should turn red. Press Take off once to clear it; the drone does not
@@ -38,6 +38,13 @@ drone yet. Before the first real take-off:
 
 If the drone was ever paired with another phone, it ignores this one. Hold the reset button under the drone for about
 5 seconds (AR.Drone 2: beside the battery connector) to remove the pairing.
+
+### Flight log
+
+The app notes the battery level, warnings, take-offs, landings and emergency stops with their times. The log stays on
+the phone, in `Android/data/org.freeflight.revived/files/flightlog.txt`. To read it from a computer:
+
+    adb shell cat /sdcard/Android/data/org.freeflight.revived/files/flightlog.txt
 
 ## Differences from the original
 

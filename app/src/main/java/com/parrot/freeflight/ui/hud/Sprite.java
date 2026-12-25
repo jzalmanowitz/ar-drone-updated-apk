@@ -8,6 +8,9 @@ import javax.microedition.khronos.opengles.GL10;
 
 public abstract class Sprite {
     protected Align alignment;
+    /** The width at the sides of the display that belongs to the camera hole or the rounded corners. */
+    private static volatile int safeLeft;
+    private static volatile int safeRight;
     private float prevAlpha;
     protected int surfaceHeight;
     protected int surfaceWidth;
@@ -49,6 +52,19 @@ public abstract class Sprite {
         this.alignment = alignment;
     }
 
+    public static void setSafeSides(int left, int right) {
+        safeLeft = left;
+        safeRight = right;
+    }
+
+    protected final int marginLeft() {
+        return this.margin.left + safeLeft;
+    }
+
+    protected final int marginRight() {
+        return this.margin.right + safeRight;
+    }
+
     public void surfaceChanged(GL10 gl, int width, int height) {
         this.surfaceWidth = width;
         this.surfaceHeight = height;
@@ -68,16 +84,16 @@ public abstract class Sprite {
                 this.bounds.set((width - getWidth()) / 2, height - getHeight(), ((width - getWidth()) / 2) + getWidth(), height);
                 return;
             case TOP_RIGHT:
-                this.bounds.set((width - getWidth()) - this.margin.right, this.margin.top, width - this.margin.right, this.margin.top + getHeight());
+                this.bounds.set((width - getWidth()) - marginRight(), this.margin.top, width - marginRight(), this.margin.top + getHeight());
                 return;
             case TOP_LEFT:
-                this.bounds.set(this.margin.left, this.margin.top, this.margin.left + getWidth(), this.margin.top + getHeight());
+                this.bounds.set(marginLeft(), this.margin.top, marginLeft() + getWidth(), this.margin.top + getHeight());
                 return;
             case BOTTOM_LEFT:
-                this.bounds.set(this.margin.left, (height - getHeight()) - this.margin.bottom, getWidth() + this.margin.left, height - this.margin.bottom);
+                this.bounds.set(marginLeft(), (height - getHeight()) - this.margin.bottom, getWidth() + marginLeft(), height - this.margin.bottom);
                 return;
             case BOTTOM_RIGHT:
-                this.bounds.set((width - getWidth()) - this.margin.right, (height - getHeight()) - this.margin.bottom, width - this.margin.right, height - this.margin.bottom);
+                this.bounds.set((width - getWidth()) - marginRight(), (height - getHeight()) - this.margin.bottom, width - marginRight(), height - this.margin.bottom);
                 return;
             default:
                 return;

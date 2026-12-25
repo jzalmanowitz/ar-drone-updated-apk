@@ -14,6 +14,11 @@ public class SplashActivity extends ParrotActivity {
     private final Runnable proceed = this::proceed;
 
     @Override
+    protected boolean handlesScreenEdges() {
+        return true;
+    }
+
+    @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (!isTaskRoot()) {
