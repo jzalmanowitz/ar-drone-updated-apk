@@ -24,7 +24,8 @@ For the first flight, read the checks below first.
 
 ### First-flight checks
 
-The app was tested against a simulated drone, not a real one. Before the first real take-off:
+The app was tested in an Android 14 emulator against simulated drones of both generations. It has not been tried with a
+real drone, a real phone or another Android version yet. Before the first real take-off:
 
 1. With the drone on the floor, open the flight screen and check that the picture and the battery level appear.
 2. Press Emergency. The four lights on the drone should turn red. Press Take off once to clear it; the drone does not
