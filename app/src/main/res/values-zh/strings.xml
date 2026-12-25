@@ -158,7 +158,7 @@ AR.DRONE"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">网络名称只能包含字母数字字符与下划线，并且不得长于 32 个字符。</string>
     <string name="Bad_network_name">网络名称不正确</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">请将一张 SD 卡插入您的智能手机</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">电池电量超过 30% 时方可进行翻腾</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">电池电量超过 30% 时方可进行翻腾</string>
     <string name="FLIP_ORIENTATION">翻腾方向</string>
     <string name="smartphone_tablet">智能手机/平板电脑</string>
     <string name="please_free_up_storage_space">请释放您设备上的磁盘空间,以正确使用 AR.FreeFlight。</string>

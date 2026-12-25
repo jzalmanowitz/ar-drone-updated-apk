@@ -40,8 +40,8 @@ public class MediaAdapter extends BaseAdapter implements ThumbnailWorkerTaskDele
 
     public MediaAdapter(Context context, List<MediaVO> fileList) {
         this.fileList = fileList;
-        this.inflater = (LayoutInflater) context.getSystemService("layout_inflater");
-        int memClass = ((ActivityManager) context.getSystemService("activity")).getMemoryClass();
+        this.inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        int memClass = ((ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryClass();
         this.cacheSize = 1048576 * memClass / 4;
         this.memoryCache = new LruCache<String, Drawable>(this.cacheSize) {
             @Override
@@ -84,26 +84,26 @@ public class MediaAdapter extends BaseAdapter implements ThumbnailWorkerTaskDele
             holder = (ViewHolder) resultView.getTag();
         }
         if (media.isVideo()) {
-            if (holder.videoIndicatorView.getVisibility() == 4) {
-                holder.videoIndicatorView.setVisibility(0);
+            if (holder.videoIndicatorView.getVisibility() == View.INVISIBLE) {
+                holder.videoIndicatorView.setVisibility(View.VISIBLE);
             }
-        } else if (holder.videoIndicatorView.getVisibility() == 0) {
-            holder.videoIndicatorView.setVisibility(4);
+        } else if (holder.videoIndicatorView.getVisibility() == View.VISIBLE) {
+            holder.videoIndicatorView.setVisibility(View.INVISIBLE);
         }
         if (media.isSelected()) {
-            holder.selectedHolder.setVisibility(0);
+            holder.selectedHolder.setVisibility(View.VISIBLE);
         } else {
-            holder.selectedHolder.setVisibility(4);
+            holder.selectedHolder.setVisibility(View.INVISIBLE);
         }
         String mediaKey = media.getKey();
         Drawable bitmap = this.memoryCache.get(mediaKey);
         if (bitmap != null) {
-            if (holder.imageView.getVisibility() != 0) {
-                holder.imageView.setVisibility(0);
+            if (holder.imageView.getVisibility() != View.VISIBLE) {
+                holder.imageView.setVisibility(View.VISIBLE);
             }
             holder.imageView.setImageDrawable(bitmap);
         } else {
-            holder.imageView.setVisibility(4);
+            holder.imageView.setVisibility(View.INVISIBLE);
             if (!this.thumbnailRequested.contains(mediaKey)) {
                 this.thumbnailRequested.add(mediaKey);
                 holder.imageView.setTag(mediaKey);
@@ -129,8 +129,8 @@ public class MediaAdapter extends BaseAdapter implements ThumbnailWorkerTaskDele
             this.thumbnailRequested.remove(key);
             if (view.getTag().equals(key)) {
                 view.setImageDrawable(thumbnail);
-                if (view.getVisibility() != 0) {
-                    view.setVisibility(0);
+                if (view.getVisibility() != View.VISIBLE) {
+                    view.setVisibility(View.VISIBLE);
                 }
             }
         }

@@ -14,7 +14,7 @@ public class DeviceSensorManagerWrapper extends SensorManagerWrapper {
     private SensorManager sensorManager;
 
     public DeviceSensorManagerWrapper(Context theContext) {
-        this.sensorManager = (SensorManager) theContext.getSystemService("sensor");
+        this.sensorManager = (SensorManager) theContext.getSystemService(Context.SENSOR_SERVICE);
         checkSensors(this.sensorManager);
     }
 

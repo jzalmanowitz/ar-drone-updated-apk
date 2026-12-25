@@ -29,7 +29,7 @@ public final class StatusBar {
     }
 
     protected void onStartPreferences() {
-        Toast.makeText(this.activity, "Not implemented yet", 0).show();
+        Toast.makeText(this.activity, "Not implemented yet", Toast.LENGTH_SHORT).show();
     }
 
     public void startUpdating() {

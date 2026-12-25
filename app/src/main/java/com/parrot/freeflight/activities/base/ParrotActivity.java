@@ -1,6 +1,5 @@
 package com.parrot.freeflight.activities.base;
 
-import android.R;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Bundle;
@@ -20,7 +19,7 @@ public class ParrotActivity extends FragmentActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        this.inflater = (LayoutInflater) getSystemService("layout_inflater");
+        this.inflater = (LayoutInflater) getSystemService(Context.LAYOUT_INFLATER_SERVICE);
     }
 
     @Override

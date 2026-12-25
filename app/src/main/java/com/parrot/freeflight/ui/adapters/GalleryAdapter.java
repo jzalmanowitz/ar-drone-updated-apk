@@ -80,8 +80,8 @@ public class GalleryAdapter extends PagerAdapter {
         ImageView imageIndicatorView = (ImageView) root.findViewById(R.id.btn_play);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         ProgressBar progressBar = (ProgressBar) root.findViewById(R.id.progressBar);
-        progressBar.setVisibility(0);
-        imageIndicatorView.setVisibility(4);
+        progressBar.setVisibility(View.VISIBLE);
+        imageIndicatorView.setVisibility(View.INVISIBLE);
         if (this.currentTask != null && this.currentTask.getStatus() == AsyncTask.Status.RUNNING) {
             this.currentTask.cancel(true);
         }
@@ -109,7 +109,7 @@ public class GalleryAdapter extends PagerAdapter {
         ImageView btnPlay = (ImageView) root.findViewById(R.id.btn_play);
         btnPlay.setDrawingCacheEnabled(true);
         ProgressBar progressBar = (ProgressBar) root.findViewById(R.id.progressBar);
-        progressBar.setVisibility(8);
+        progressBar.setVisibility(View.GONE);
         root.setTag(media);
         image.setClickable(true);
         image.setOnClickListener(new View.OnClickListener() {

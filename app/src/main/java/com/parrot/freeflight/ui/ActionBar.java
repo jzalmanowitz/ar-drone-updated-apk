@@ -46,21 +46,21 @@ public class ActionBar implements View.OnClickListener {
     public void initBackButton() {
         ImageButton btnBack = (ImageButton) this.view.findViewById(R.id.btn_back_home);
         btnBack.setOnClickListener(this.backBtnCLickListener);
-        btnBack.setVisibility(0);
+        btnBack.setVisibility(View.VISIBLE);
         btnBack.setImageDrawable(this.activity.getResources().getDrawable(R.drawable.btn_back_arrow));
     }
 
     public void initHomeButton() {
         ImageButton btnHome = (ImageButton) this.view.findViewById(R.id.btn_back_home);
         btnHome.setOnClickListener(this.homeBtnCLickListener);
-        btnHome.setVisibility(0);
+        btnHome.setVisibility(View.VISIBLE);
         btnHome.setImageDrawable(this.activity.getResources().getDrawable(R.drawable.btn_home));
     }
 
     public void initShareButton(View.OnClickListener listener) {
         Button btnShare = (Button) this.view.findViewById(R.id.btnShare);
         btnShare.setOnClickListener(listener);
-        btnShare.setVisibility(0);
+        btnShare.setVisibility(View.VISIBLE);
     }
 
     public void changeBackground(Background bg) {
@@ -80,7 +80,7 @@ public class ActionBar implements View.OnClickListener {
     public void setWebView(WebView webView) {
         this.webView = webView;
         View webButtons = this.view.findViewById(R.id.webButtons);
-        webButtons.setVisibility(webView != null ? 0 : 8);
+        webButtons.setVisibility(webView != null ? View.VISIBLE : View.GONE);
         View btnForward = this.view.findViewById(R.id.btnGoForward);
         View btnBack = this.view.findViewById(R.id.btnGoBack);
         btnForward.setOnClickListener(this);
@@ -103,7 +103,7 @@ public class ActionBar implements View.OnClickListener {
     public void setTitle(String title) {
         TextView txtTitle = (TextView) this.view.findViewById(R.id.txt_title);
         txtTitle.setText(title);
-        txtTitle.setVisibility(0);
+        txtTitle.setVisibility(View.VISIBLE);
     }
 
     public void startDashboardActivity() {
@@ -132,18 +132,18 @@ public class ActionBar implements View.OnClickListener {
 
     @SuppressLint({"NewApi"})
     public boolean isVisible() {
-        return Build.VERSION.SDK_INT >= 11 ? this.view.getVisibility() == 0 && this.view.getAlpha() >= 0.0f : this.view.getVisibility() == 0;
+        return Build.VERSION.SDK_INT >= 11 ? this.view.getVisibility() == View.VISIBLE && this.view.getAlpha() >= 0.0f : this.view.getVisibility() == View.VISIBLE;
     }
 
     public void hide(boolean animated) {
-        if (animated && this.view.getVisibility() == 0) {
+        if (animated && this.view.getVisibility() == View.VISIBLE) {
             if (this.animationCurrent == null || this.animationCurrent.hasEnded()) {
                 this.animationCurrent = AnimationUtils.makeInvisibleAnimated(this.view);
                 return;
             }
             return;
         }
-        this.view.setVisibility(4);
+        this.view.setVisibility(View.INVISIBLE);
     }
 
     public void hideDelayed(int delay, final boolean animated) {
@@ -167,7 +167,7 @@ public class ActionBar implements View.OnClickListener {
                 }
                 return;
             }
-            this.view.setVisibility(0);
+            this.view.setVisibility(View.VISIBLE);
         }
     }
 

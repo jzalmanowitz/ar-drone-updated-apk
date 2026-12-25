@@ -267,12 +267,12 @@ public class MediaActivity extends ParrotActivity implements View.OnClickListene
         LinearLayout editBar = (LinearLayout) findViewById(R.id.llayEditBar);
         switch (state) {
             case BROWSE:
-                browseBar.setVisibility(0);
-                editBar.setVisibility(8);
+                browseBar.setVisibility(View.VISIBLE);
+                editBar.setVisibility(View.GONE);
                 return;
             case EDIT:
-                browseBar.setVisibility(8);
-                editBar.setVisibility(0);
+                browseBar.setVisibility(View.GONE);
+                editBar.setVisibility(View.VISIBLE);
                 return;
             default:
                 return;
@@ -337,12 +337,12 @@ public class MediaActivity extends ParrotActivity implements View.OnClickListene
             case EDIT:
                 LinearLayout selectedHolder = (LinearLayout) view.findViewById(R.id.selected_holder);
                 if (selectedHolder.isShown()) {
-                    selectedHolder.setVisibility(8);
+                    selectedHolder.setVisibility(View.GONE);
                     MediaVO media = this.mediaList.get(position);
                     media.setSelected(false);
                     this.selectedItems.remove(media);
                 } else {
-                    selectedHolder.setVisibility(0);
+                    selectedHolder.setVisibility(View.VISIBLE);
                     MediaVO media2 = this.mediaList.get(position);
                     media2.setSelected(true);
                     this.selectedItems.add(media2);

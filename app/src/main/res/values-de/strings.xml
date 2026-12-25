@@ -182,7 +182,7 @@ Bitte schließe einen neuen an"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">Der Netzwerkname darf nur alphanumerische Zeichen und Unterstriche enthalten und darf nicht lânger als 32 Zeichen sein.</string>
     <string name="Bad_network_name">Netzwerkname Ungültig</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Bitte legen Sie eine SD Karte in Ihr Smartphone ein.</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">Flips können nur ausgeführt werden, wenn die Batterie zu über 30 % geladen ist.</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">Flips können nur ausgeführt werden, wenn die Batterie zu über 30 % geladen ist.</string>
     <string name="FLIP_ORIENTATION">FLIP-RICHTUNG</string>
     <string name="smartphone_tablet">Smartphone/Tablet</string>
     <string name="please_free_up_storage_space">Bitte machen Sie Festplattenspeicher auf Ihrem Gerät frei, um AR.FreeFlight richtig nutzen zu können.</string>

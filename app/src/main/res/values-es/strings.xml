@@ -177,7 +177,7 @@ Conecte una nueva"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">El nombre de la red solo puede contener un número no superior a 32 de caracteres alfanuméricos y subrayados.</string>
     <string name="Bad_network_name">Nombre de Red Incorrecto</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Por favor inserte una tarjeta SD en su Smartphone</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">Los flips sólo pueden hacerse cuando la batería está por encima del 30 %</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">Los flips sólo pueden hacerse cuando la batería está por encima del 30 %</string>
     <string name="FLIP_ORIENTATION">ORIENTACIÓN DEL FLIP</string>
     <string name="smartphone_tablet">Smartphone/Tablet</string>
     <string name="please_free_up_storage_space">Libere espacio en el disco duro de su aparato para poder utilizar correctamente AR.FreeFlight</string>

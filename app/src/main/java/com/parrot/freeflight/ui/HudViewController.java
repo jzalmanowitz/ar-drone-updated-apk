@@ -375,7 +375,7 @@ public class HudViewController implements View.OnTouchListener, GestureDetector.
             this.txtAlert.setVisibility(1);
             this.txtAlert.blink(true);
         } else {
-            this.txtAlert.setVisibility(0);
+            this.txtAlert.setVisibility(View.VISIBLE);
             this.txtAlert.blink(false);
         }
     }

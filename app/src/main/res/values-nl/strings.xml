@@ -167,7 +167,7 @@ Sluit een nieuwe drive aan"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">De netwerknaam kan alleen alfanumerieke tekens en lage streepjes bevatten en mag niet langer zijn dan 32 tekens.</string>
     <string name="Bad_network_name">Onjuiste netwerknaam</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Plaats een SD-kaart in uw smartphone</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">De flips functioneren uitsluitend boven 30% acculading</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">De flips functioneren uitsluitend boven 30% acculading</string>
     <string name="FLIP_ORIENTATION">RICHTING VAN DE FLIP</string>
     <string name="smartphone_tablet">Smartphone/tablet</string>
     <string name="please_free_up_storage_space">Maak voor een juiste werking van AR.FreeFlight schijfruimte vrij op uw apparaat.</string>

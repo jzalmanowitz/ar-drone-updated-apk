@@ -204,7 +204,7 @@ Please connect a new one"</string>
     <string name="Bad_network_name">Bad network name</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Please insert a SD card in your Smartphone</string>
     <string name="Hint_positions_of_the_color_buttons_may_differ_depending_on_the_model_of_your_remote">Hint: positions of the color buttons may differ depending on the model of your remote.</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">Flips are only enabled when battery level is above 30%</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">Flips are only enabled when battery level is above 30%</string>
     <string name="FLIP_ORIENTATION">FLIP ORIENTATION</string>
     <string name="FRONT">FRONT</string>
     <string name="BACK">BACK</string>

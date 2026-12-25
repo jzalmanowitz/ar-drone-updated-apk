@@ -32,6 +32,7 @@ public class ImageStickView extends ViewGroup {
         if (attrs != null) {
             TypedArray a = theContext.obtainStyledAttributes(attrs, R.styleable.ImageStickView);
             this.baseViewId = a.getResourceId(R.styleable.ImageStickView_baseViewId, DEF_VALUE);
+            a.recycle();
         }
     }
 
@@ -88,7 +89,7 @@ public class ImageStickView extends ViewGroup {
         int count = getChildCount();
         for (int i = 0; i < count; i++) {
             View child = getChildAt(i);
-            if (child.getId() != this.baseViewId && child.getVisibility() != 8) {
+            if (child.getId() != this.baseViewId && child.getVisibility() != View.GONE) {
                 LayoutParams params = (LayoutParams) child.getLayoutParams();
                 child.measure(getWidthMeasureSpecForChild(imageMatrix, width, params), getHeightMeasureSpecForChild(imageMatrix, height, params));
             }
@@ -100,9 +101,9 @@ public class ImageStickView extends ViewGroup {
         int rightMarginPx = theChildLP.anchorRight == DEF_VALUE ? theParentWigth : getMappedHorAnchor(imageScaleMatrix, theChildLP.anchorRight);
         int maxWidth = rightMarginPx - leftMarginPx;
         if (theChildLP.width == -2) {
-            return View.MeasureSpec.makeMeasureSpec(maxWidth, DEF_VALUE);
+            return View.MeasureSpec.makeMeasureSpec(maxWidth, View.MeasureSpec.AT_MOST);
         }
-        return View.MeasureSpec.makeMeasureSpec(maxWidth, 1073741824);
+        return View.MeasureSpec.makeMeasureSpec(maxWidth, View.MeasureSpec.EXACTLY);
     }
 
     private int getHeightMeasureSpecForChild(Matrix imageScaleMatrix, int theParentHeight, LayoutParams theChildLP) {
@@ -110,9 +111,9 @@ public class ImageStickView extends ViewGroup {
         int bottomtMarginPx = theChildLP.anchorBottom == DEF_VALUE ? theParentHeight : getMappedVertAnchor(imageScaleMatrix, theChildLP.anchorBottom);
         int maxHeight = bottomtMarginPx - topMarginPx;
         if (theChildLP.width == -2) {
-            return View.MeasureSpec.makeMeasureSpec(maxHeight, DEF_VALUE);
+            return View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.AT_MOST);
         }
-        return View.MeasureSpec.makeMeasureSpec(maxHeight, 1073741824);
+        return View.MeasureSpec.makeMeasureSpec(maxHeight, View.MeasureSpec.EXACTLY);
     }
 
     private int getMappedHorAnchor(Matrix imageScaleMatrix, int theMargin) {
@@ -167,6 +168,7 @@ public class ImageStickView extends ViewGroup {
             this.anchorTop = a.getInteger(R.styleable.ImageStickView_Layout_layout_anchorTop, ImageStickView.DEF_VALUE);
             this.anchorRight = a.getInteger(R.styleable.ImageStickView_Layout_layout_anchorRight, ImageStickView.DEF_VALUE);
             this.anchorBottom = a.getInteger(R.styleable.ImageStickView_Layout_layout_anchorBottom, ImageStickView.DEF_VALUE);
+            a.recycle();
         }
     }
 
@@ -180,7 +182,7 @@ public class ImageStickView extends ViewGroup {
         int count = getChildCount();
         for (int i = 0; i < count; i++) {
             View child = getChildAt(i);
-            if (child.getId() != this.baseViewId && child.getVisibility() != 8) {
+            if (child.getId() != this.baseViewId && child.getVisibility() != View.GONE) {
                 LayoutParams params = (LayoutParams) child.getLayoutParams();
                 layoutChild(imageMatrix, child, params);
             }

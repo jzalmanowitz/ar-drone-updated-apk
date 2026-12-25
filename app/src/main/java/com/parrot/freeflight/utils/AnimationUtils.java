@@ -31,7 +31,7 @@ public final class AnimationUtils {
         Animation.AnimationListener fadeOutListener = new Animation.AnimationListener() {
             @Override
             public void onAnimationEnd(Animation animation) {
-                view.setVisibility(4);
+                view.setVisibility(View.INVISIBLE);
             }
 
             @Override
@@ -57,7 +57,7 @@ public final class AnimationUtils {
 
             @Override
             public void onAnimationStart(Animation animation) {
-                view.setVisibility(0);
+                view.setVisibility(View.VISIBLE);
             }
         };
         return fadeInListener;

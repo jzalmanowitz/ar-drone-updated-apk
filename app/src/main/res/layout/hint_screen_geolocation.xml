@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/imgHintContainer" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/tips_10_geolocation" android:scaleType="centerCrop" />
-    <include android:id="@id/linearLayout1_ref" android:layout_width="fill_parent" android:layout_height="@dimen/settings_header_height" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" layout="@layout/tips_header" />
-    <TextView android:id="@id/txtTitle" android:layout_width="wrap_content" android:layout_height="@dimen/hint_screen_title_height" android:layout_marginTop="@dimen/hint_screen_title_margin_top" android:text="@string/GEOLOCATION" android:layout_below="@id/linearLayout1_ref" android:layout_centerHorizontal="true" style="@style/HintTitle" />
-    <ImageView android:id="@id/imageView1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/barre_window" android:layout_below="@id/txtTitle" android:layout_centerHorizontal="true" />
-    <TextView android:gravity="center" android:id="@id/textView2" android:layout_width="fill_parent" android:layout_height="@dimen/hint_screen_description_height" android:text="@string/ACTIVATE_LOCATION_SERVICES_TO_GEOLOCATE_THE_FLIGHTS" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" style="@style/HintTextDescription" />
-</RelativeLayout>

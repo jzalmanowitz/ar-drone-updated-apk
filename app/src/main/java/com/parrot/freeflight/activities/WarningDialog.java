@@ -19,7 +19,7 @@ public class WarningDialog extends DialogFragment implements View.OnClickListene
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setStyle(1, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
+        setStyle(DialogFragment.STYLE_NO_TITLE, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen);
     }
 
     @Override

@@ -173,7 +173,7 @@ Collegare una nuova unità"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">Il nome della rete può contenere soltanto caratteri alfanumerici e underscore e non deve superare i 32 caratteri.</string>
     <string name="Bad_network_name">Nome Rete Errato</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Per favore inserire una SD card nello smartphone</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">I flip funzionano soltanto con un’autonomia della batteria di almeno il 30%</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">I flip funzionano soltanto con un’autonomia della batteria di almeno il 30%</string>
     <string name="FLIP_ORIENTATION">ORIENTAMENTO DEL FLIP</string>
     <string name="smartphone_tablet">Smartphone/Tablet</string>
     <string name="please_free_up_storage_space">"Per utilizzare correttamente AR.FreeFlight, è necessario liberare spazio sul disco dell'apparecchio"</string>

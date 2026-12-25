@@ -178,7 +178,7 @@ Picasaで写真を共有してください"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">ネットワーク名には英数字と下線のみが含まれ、32文字以下でなければなりません。</string>
     <string name="Bad_network_name">ネットワーク名が正しくありません</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">スマートフォンにSDカードを挿入してください。</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">宙返りは、バッテリー残量30 %以上のみで機能します</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">宙返りは、バッテリー残量30 %以上のみで機能します</string>
     <string name="FLIP_ORIENTATION">宙返りの方向</string>
     <string name="smartphone_tablet">スマートフォン/タブレット</string>
     <string name="please_free_up_storage_space">AR.FreeFlightを正しく使用するには、ご使用のディバイス上のディスク領域を空けてください</string>

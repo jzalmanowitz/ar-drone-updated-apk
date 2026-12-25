@@ -62,7 +62,7 @@ public class SettingsDialog extends DialogFragment implements CompoundButton.OnC
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.configChangedReceiver = new DroneConfigChangedReceiver(this);
-        setStyle(1, R.style.FreeFlightTheme_SettingsScreen);
+        setStyle(DialogFragment.STYLE_NO_TITLE, R.style.FreeFlightTheme_SettingsScreen);
     }
 
     @Override

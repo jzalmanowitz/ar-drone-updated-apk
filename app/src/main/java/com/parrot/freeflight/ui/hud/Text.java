@@ -1,6 +1,6 @@
 package com.parrot.freeflight.ui.hud;
 
-import android.R;
+import android.graphics.Color;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
@@ -30,7 +30,7 @@ public class Text extends Sprite {
         this.res = context.getResources();
         this.paint = new Paint();
         Resources res = context.getResources();
-        this.paint.setColor(res.getColor(R.color.primary_text_dark));
+        this.paint.setColor(Color.WHITE);
         this.paint.setTextSize(24.0f);
         this.paint.setAntiAlias(true);
         this.paint.setSubpixelText(true);
@@ -143,9 +143,9 @@ public class Text extends Sprite {
 
     public void setBold(boolean bold) {
         if (bold) {
-            this.paint.setTypeface(Typeface.create(Typeface.SANS_SERIF, 1));
+            this.paint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
         } else {
-            this.paint.setTypeface(Typeface.create(Typeface.SANS_SERIF, 0));
+            this.paint.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
         }
     }
 

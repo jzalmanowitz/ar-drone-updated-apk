@@ -178,7 +178,7 @@ Connectez une autre clé"</string>
     <string name="the_network_name_can_only_contain_alphanumeric_characters_and_underscores_and_must_not_be_longer_than_32_characters_">Le nom de réseau est limité à 32 caractères et ne peut contenir que des caractères alphanumériques et des tirets bas.</string>
     <string name="Bad_network_name">Nom de Réseau Incorrect</string>
     <string name="Please_insert_a_SD_card_in_your_Smartphone">Merci d’insérer une carte SD dans votre Smartphone</string>
-    <string name="Flips_are_only_enabled_above_30_of_battery">Les flips fonctionnent au-dessus de 30 % de batterie uniquement</string>
+    <string name="Flips_are_only_enabled_above_30_of_battery" formatted="false">Les flips fonctionnent au-dessus de 30 % de batterie uniquement</string>
     <string name="FLIP_ORIENTATION">ORIENTATION DU FLIP</string>
     <string name="FRONT">AVANT</string>
     <string name="BACK">ARRIERE</string>

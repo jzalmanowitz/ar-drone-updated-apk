@@ -115,7 +115,7 @@ public class SettingsViewController implements ViewPager.OnPageChangeListener, V
         this.VERT_SPEED_MAX_DIMENTION = " mm/s";
         this.ALTITUDE_DIMENSION = " m";
         this.res = context.getResources();
-        this.inputManager = (InputMethodManager) context.getSystemService("input_method");
+        this.inputManager = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
         this.TILT_DIMENTION = " " + context.getString(R.string.degree_sign);
         this.YAW_SPEED_MAX_DIMENTION = " " + context.getString(R.string.deg_per_sec);
         this.VERT_SPEED_MAX_DIMENTION = " " + context.getString(R.string.mm_per_sec);
@@ -196,7 +196,6 @@ public class SettingsViewController implements ViewPager.OnPageChangeListener, V
         this.btnScrollLeft.setOnClickListener(this);
         this.btnScrollRight = container.findViewById(R.id.btnNext);
         this.btnScrollRight.setOnClickListener(this);
-        this.btnCalibrateMagneto = (Button) this.settingsViews.get(devicePageIdx).findViewById(R.id.btnCalibration);
         View findViewById = container.findViewById(R.id.btnDefaultSettings);
         this.btnDefaultSettings = findViewById;
         View findViewById2 = container.findViewById(R.id.btnFlatTrim);
@@ -274,14 +273,14 @@ public class SettingsViewController implements ViewPager.OnPageChangeListener, V
         if (!SystemUtils.hasTouchScreen(context)) {
             if (!SystemUtils.isMoverioGlasses()) {
                 View view = this.settingsViews.get(ardronePageIdx).findViewById(R.id.settings_page_ardrone_label_interfaceOpacity);
-                view.setVisibility(8);
+                view.setVisibility(View.GONE);
                 View view2 = this.settingsViews.get(ardronePageIdx).findViewById(R.id.textInterfaceOpacityValue);
-                view2.setVisibility(8);
-                this.seekInterfaceOpacity.setVisibility(8);
+                view2.setVisibility(View.GONE);
+                this.seekInterfaceOpacity.setVisibility(View.GONE);
             }
             View view3 = this.settingsViews.get(devicePageIdx).findViewById(R.id.settings_label_joypadMode);
-            view3.setVisibility(8);
-            this.toggleJoypadMode.setVisibility(8);
+            view3.setVisibility(View.GONE);
+            this.toggleJoypadMode.setVisibility(View.GONE);
         }
     }
 
@@ -737,19 +736,19 @@ public class SettingsViewController implements ViewPager.OnPageChangeListener, V
 
     @Override
     public void onPageSelected(int position) {
-        if (position == 0 && this.btnScrollLeft.getVisibility() != 4) {
-            this.btnScrollLeft.setVisibility(4);
-        } else if (this.btnScrollLeft.getVisibility() != 0) {
-            this.btnScrollLeft.setVisibility(0);
+        if (position == 0 && this.btnScrollLeft.getVisibility() != View.INVISIBLE) {
+            this.btnScrollLeft.setVisibility(View.INVISIBLE);
+        } else if (this.btnScrollLeft.getVisibility() != View.VISIBLE) {
+            this.btnScrollLeft.setVisibility(View.VISIBLE);
         }
-        if (this.btnScrollRight.getVisibility() != 4 && position == this.viewPager.getAdapter().getCount() - 1) {
-            this.btnScrollRight.setVisibility(4);
-        } else if (this.btnScrollRight.getVisibility() != 0) {
-            this.btnScrollRight.setVisibility(0);
+        if (this.btnScrollRight.getVisibility() != View.INVISIBLE && position == this.viewPager.getAdapter().getCount() - 1) {
+            this.btnScrollRight.setVisibility(View.INVISIBLE);
+        } else if (this.btnScrollRight.getVisibility() != View.VISIBLE) {
+            this.btnScrollRight.setVisibility(View.VISIBLE);
         }
         this.txtTitle.setText(this.res.getString(this.titles.get(position).intValue()));
         if (this.editNetworkName != null) {
-            InputMethodManager imm = (InputMethodManager) this.editNetworkName.getContext().getSystemService("input_method");
+            InputMethodManager imm = (InputMethodManager) this.editNetworkName.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
             imm.hideSoftInputFromWindow(this.editNetworkName.getWindowToken(), 0);
         }
     }
@@ -854,7 +853,7 @@ public class SettingsViewController implements ViewPager.OnPageChangeListener, V
     private void setGroupVisible(View[] group, boolean visible) {
         for (View v : group) {
             if (v != null) {
-                v.setVisibility(visible ? 0 : 8);
+                v.setVisibility(visible ? View.VISIBLE : View.GONE);
             }
         }
     }

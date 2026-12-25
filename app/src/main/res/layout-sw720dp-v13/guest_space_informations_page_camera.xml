@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:orientation="vertical" android:id="@id/page1" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/imageView1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/guest2" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
-    <TextView android:gravity="center_vertical" android:id="@id/textView3" android:layout_width="wrap_content" android:layout_height="71.0dip" android:layout_marginLeft="89.0dip" android:layout_marginTop="90.0dip" android:layout_marginBottom="4.0dip" android:text="@string/HD_camera" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" style="@style/InfosTextLarge" />
-    <ImageView android:id="@id/imageView2" android:layout_width="700.0dip" android:layout_height="wrap_content" android:src="@drawable/ff2_guest_space_orange_bar" android:scaleType="fitXY" android:adjustViewBounds="true" android:layout_below="@id/textView3" android:layout_alignLeft="@id/textView3" />
-    <TextView android:textSize="31.0dip" android:id="@id/textView1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/hd_camera_description" android:layout_below="@id/imageView2" android:layout_alignLeft="@id/imageView2" style="@style/InfosTextDescription" />
-</RelativeLayout>

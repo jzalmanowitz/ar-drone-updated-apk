@@ -65,5 +65,4 @@
     <dimen name="top_panel_text_margin_left">8.0dip</dimen>
     <dimen name="top_panel_height">25.0dip</dimen>
     <dimen name="top_panel_text_size">8.0pt</dimen>
-    <dimen name="photo_video_select_image_padding">5.0dip</dimen>
 </resources>

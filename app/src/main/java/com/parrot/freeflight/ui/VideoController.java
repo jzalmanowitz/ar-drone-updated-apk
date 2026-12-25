@@ -99,7 +99,7 @@ public class VideoController implements View.OnClickListener, MediaPlayer.OnComp
     }
 
     public boolean isVisible() {
-        return this.view.getVisibility() == 0;
+        return this.view.getVisibility() == View.VISIBLE;
     }
 
     public void start(Uri uri) {

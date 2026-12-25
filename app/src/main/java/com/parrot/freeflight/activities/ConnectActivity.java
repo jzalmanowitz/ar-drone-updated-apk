@@ -26,7 +26,7 @@ public class ConnectActivity extends ParrotActivity implements ServiceConnection
     private DroneControlService mService;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable openHud = this::openHud;
-    private static final int[] TIPS = {R.layout.hint_screen_joypad_mode, R.layout.hint_screen_absolute_control, R.layout.hint_screen_record, R.layout.hint_screen_switch, R.layout.hint_screen_landing, R.layout.hint_screen_take_off, R.layout.hint_screen_emergency, R.layout.hint_screen_altitude, R.layout.hint_screen_hovering, R.layout.hint_screen_share, R.layout.hint_screen_flip};
+    private static final int[] TIPS = {R.layout.hint_screen_joypad_mode, R.layout.hint_screen_absolute_control, R.layout.hint_screen_record, R.layout.hint_screen_switch, R.layout.hint_screen_landing, R.layout.hint_screen_take_off, R.layout.hint_screen_emergency, R.layout.hint_screen_altitude, R.layout.hint_screen_hovering, R.layout.hint_screen_flip};
     private static final String TAG = ConnectActivity.class.getSimpleName();
 
     @Override

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:orientation="vertical" android:id="@id/page1" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageView android:id="@id/imageView1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/guest1" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
-    <TextView android:textSize="92.0dip" android:textColor="@color/accent" android:id="@id/textView2" android:layout_width="759.0dip" android:layout_height="113.0dip" android:layout_marginLeft="61.0dip" android:layout_marginBottom="50.0dip" android:text="@string/fly_record_share" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
-    <TextView android:textSize="39.0dip" android:textColor="#ff000000" android:id="@id/textView1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="61.0dip" android:layout_marginBottom="160.0dip" android:text="@string/the_new_generation_of_ar_drone_has_arrived" android:layout_alignParentLeft="true" android:layout_alignParentBottom="true" />
-</RelativeLayout>

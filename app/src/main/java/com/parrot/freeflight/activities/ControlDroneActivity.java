@@ -1,5 +1,6 @@
 package com.parrot.freeflight.activities;
 
+import android.content.Context;
 import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.Intent;
@@ -523,7 +524,7 @@ public class ControlDroneActivity extends ParrotActivity implements DeviceOrient
     }
 
     public void refreshWifiSignalStrength() {
-        WifiManager manager = (WifiManager) getSystemService("wifi");
+        WifiManager manager = (WifiManager) getSystemService(Context.WIFI_SERVICE);
         int signalStrength = WifiManager.calculateSignalLevel(manager.getConnectionInfo().getRssi(), 4);
         onWifiSignalStrengthChanged(signalStrength);
     }
