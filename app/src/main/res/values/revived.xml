@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pairing_not_possible">Pairing is not possible: Android no longer lets apps read the phone\'s real wifi address, so pairing would lock this phone out. A drone that is already paired can be unpaired here.</string>
+</resources>

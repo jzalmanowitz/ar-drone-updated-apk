@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="guest_space_bottom_buttons_text_size">17.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_padding">0.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_height">40.0dip</dimen>
+    <dimen name="guest_space_super_stable_description_text_size">20.0dip</dimen>
+    <dimen name="settings_header_height">48.0dip</dimen>
+    <dimen name="settings_pager_button_width">32.0dip</dimen>
+    <dimen name="settings_statusbar_button_width">360.0dip</dimen>
+    <dimen name="settings_statusbar_button_text_size">24.0dip</dimen>
+    <dimen name="settings_header_text_size">36.0dip</dimen>
+    <dimen name="settings_text_size">19.0dip</dimen>
+    <dimen name="settings_text_small_size">18.0dip</dimen>
+    <dimen name="settings_vertical_gap">32.0dip</dimen>
+    <dimen name="settings_vertical_gap_small">16.0dip</dimen>
+    <dimen name="settings_hor_gap">40.0dip</dimen>
+    <dimen name="settings_seek_bounds_value_padding">10.0dip</dimen>
+    <dimen name="settings_seek_text_padding_top">6.0dip</dimen>
+    <dimen name="settings_seek_width">368.0dip</dimen>
+    <dimen name="settings_calibration_btn_padding">32.0dip</dimen>
+    <dimen name="settings_calibration_btn_vert_padding">0.0dip</dimen>
+    <item type="dimen" name="settings_edit_network_name_width">@dimen/settings_seek_width</item>
+    <dimen name="settings_section_check_text_size">14.0dip</dimen>
+    <dimen name="settings_section_video_item_width">120.0dip</dimen>
+    <dimen name="settings_section_video_item_height">40.0dip</dimen>
+    <dimen name="settings_section_flip_item_width">92.0dip</dimen>
+    <item type="dimen" name="settings_section_flip_item_height">@dimen/settings_section_video_item_height</item>
+</resources>

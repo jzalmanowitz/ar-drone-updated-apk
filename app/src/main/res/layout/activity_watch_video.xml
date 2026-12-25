@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/video_holder" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <VideoView android:id="@id/video_view" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerInParent="true" />
+    <include android:id="@id/navigation_bar" android:layout_width="fill_parent" android:layout_height="@dimen/settings_header_height" layout="@layout/incl_action_bar" />
+    <include android:id="@id/media_controller" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" layout="@layout/media_controller" />
+    <ImageView android:id="@id/activity_watch_video_btn_play" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/btn_play_big" android:layout_centerHorizontal="true" android:layout_centerVertical="true" />
+</RelativeLayout>

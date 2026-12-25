@@ -77,9 +77,9 @@ public final class DroneLink {
     private volatile boolean setupNeeded = true;
     private volatile boolean refreshConfig;
     private boolean multiConfig;
-    private AtSender at;
-    private DatagramSocket atSocket;
-    private DatagramSocket navSocket;
+    private volatile AtSender at;
+    private volatile DatagramSocket atSocket;
+    private volatile DatagramSocket navSocket;
     private volatile java.io.Closeable videoSocket;
     private volatile Socket controlSocket;
 
@@ -97,6 +97,18 @@ public final class DroneLink {
         }
         running = true;
         startThread("drone-link", this::connect, Thread.NORM_PRIORITY);
+    }
+
+    /** Lands the drone first if it is still in the air. Returns at once; the rest happens in the background. */
+    public void landAndClose() {
+        flight.land();
+        startThread("drone-close", () -> {
+            long end = now() + 8000;
+            while (running && !isLinkLost() && navdata.isAirborne() && now() < end) {
+                pause(50);
+            }
+            close();
+        }, Thread.NORM_PRIORITY);
     }
 
     public void close() {
@@ -211,15 +223,9 @@ public final class DroneLink {
         }
         while (running) {
             try {
-                InetAddress host = InetAddress.getByName(ep.host);
-                atSocket = openUdp(ep.at);
-                navSocket = openUdp(ep.navdata);
-                navSocket.setSoTimeout(500);
-                at = new AtSender(atSocket, host, ep.at);
+                openSockets();
                 break;
             } catch (IOException e) {
-                closeQuietly(atSocket);
-                closeQuietly(navSocket);
                 pause(500);
             }
         }
@@ -231,6 +237,15 @@ public final class DroneLink {
         startThread("drone-navdata", this::navdataLoop, Thread.NORM_PRIORITY + 1);
         startThread("drone-config", this::configLoop, Thread.NORM_PRIORITY);
         startThread("drone-video", family == 1 ? this::videoLoopUdp : this::videoLoopTcp, Thread.NORM_PRIORITY + 1);
+    }
+
+    private void openSockets() throws IOException {
+        closeQuietly(atSocket);
+        closeQuietly(navSocket);
+        atSocket = openUdp(ep.at);
+        navSocket = openUdp(ep.navdata);
+        navSocket.setSoTimeout(500);
+        at = new AtSender(atSocket, InetAddress.getByName(ep.host), ep.at);
     }
 
     /** The SDK uses the drone's port numbers on the phone side too. Fall back to any port if one is taken. */
@@ -266,6 +281,7 @@ public final class DroneLink {
         boolean connected = false;
         boolean lost = false;
         boolean bootstrap = true;
+        long reopened = 0;
         requestNavdata();
         while (running) {
             try {
@@ -278,6 +294,15 @@ public final class DroneLink {
                         lost = true; // out of range or rebooted: set everything up again
                         flight.reset();
                         setupNeeded = true;
+                    }
+                    if (lost && now() - reopened > 2000) {
+                        // Android ties sockets to one wifi connection: after a reconnection the old ones stay dead
+                        reopened = now();
+                        try {
+                            openSockets();
+                        } catch (IOException noNetwork) {
+                            pause(200);
+                        }
                     }
                 }
                 requestNavdata();
@@ -514,6 +539,7 @@ public final class DroneLink {
                 while (running) {
                     PaveReader.Frame f = reader.next();
                     if (f.h264) {
+                        H264.makeLowDelay(f);
                         onFrame();
                         if (!videoPaused) {
                             sink.onH264(f);

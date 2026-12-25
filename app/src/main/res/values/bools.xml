@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="settings_pause_video_when_opened">false</bool>
+    <bool name="config_use_separate_activity_for_video_playback">true</bool>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/image_holder" android:layout_width="fill_parent" android:layout_height="@dimen/media_screen_thumb_size"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/image" android:background="@null" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/media_screen_thumb_size" android:layout_marginLeft="@dimen/media_screen_thumb_padding" android:layout_marginTop="@dimen/media_screen_thumb_padding" android:scaleType="centerCrop" android:layout_centerInParent="true" />
+    <ImageView android:id="@id/image_indicator" android:scrollY="-3.0dip" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ff2_media_watch" android:scaleType="center" android:layout_centerInParent="true" />
+    <LinearLayout android:orientation="vertical" android:id="@id/selected_holder" android:background="@color/transparent" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/media_screen_thumb_size" android:layout_centerInParent="true">
+        <ImageView android:layout_gravity="right" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ff2_updater_ok" />
+    </LinearLayout>
+</RelativeLayout>

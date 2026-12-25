@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/page1" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/imageView1" android:scrollY="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/guest6" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
+    <TextView android:textAppearance="?android:textAppearanceLarge" android:id="@id/textView3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="56.0dip" android:text="@string/Augmented_Reality" android:layout_centerVertical="true" style="@style/InfosTextMedium" />
+    <TextView android:id="@id/textView2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-5.0dip" android:text="@string/Video_Games" android:layout_below="@id/textView3" android:layout_alignLeft="@id/textView3" style="@style/InfosTextLarge" />
+    <ImageView android:id="@id/imageView2" android:paddingBottom="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ff2_guest_space_orange_bar" android:scaleType="fitXY" android:adjustViewBounds="true" android:layout_below="@id/textView2" android:layout_alignLeft="@id/textView2" />
+    <TextView android:gravity="center_vertical" android:id="@id/textView1" android:layout_width="510.0dip" android:layout_height="wrap_content" android:text="@string/guest_video_games_description" android:layout_below="@id/imageView2" android:layout_alignLeft="@id/imageView2" style="@style/InfosTextDescription" />
+</RelativeLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/dialogRoot" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:background="#7f000000" android:layout_width="@dimen/hud_popup_width" android:layout_height="@dimen/hud_popup_height" android:layout_marginTop="@dimen/hud_popup_margin_top" android:minWidth="@dimen/hud_popup_width" android:minHeight="@dimen/hud_popup_height">
+        <ImageButton android:id="@id/btnClose" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/picto_close_window" android:layout_alignParentTop="true" android:layout_alignParentRight="true" />
+        <ImageView android:id="@id/imageView1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@drawable/barre_window" android:scaleType="fitXY" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" />
+        <ImageView android:id="@id/imageView2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:src="@drawable/barre_window" android:scaleType="fitXY" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        <ImageView android:id="@id/imageView3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:src="@drawable/picto_warning" android:layout_alignParentLeft="true" android:layout_centerVertical="true" />
+        <TextView android:id="@id/txtMessage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:text="@string/Your_video_is_being_processed_Please_do_not_close_application" android:minLines="3" android:layout_toRightOf="@id/imageView3" android:layout_centerVertical="true" android:lineSpacingMultiplier="1.2" style="@style/HudPopupText" />
+    </RelativeLayout>
+</FrameLayout>

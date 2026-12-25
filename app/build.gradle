@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.parrot.freeflight'
+    compileSdk 35
+
+    defaultConfig {
+        // A different id than Parrot's: updates to the original can only be signed with Parrot's key.
+        applicationId 'org.freeflight.revived'
+        minSdk 24
+        // 35 would force edge-to-edge layouts, which these screens were not made for.
+        targetSdk 34
+        versionCode 1
+        versionName '3.0.0'
+    }
+
+    signingConfigs {
+        shared {
+            // Kept in the repository so that every build can be installed over the previous one.
+            storeFile file('sideload.keystore')
+            storePassword 'android'
+            keyAlias 'sideload'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shared
+        }
+        release {
+            signingConfig signingConfigs.shared
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds false
+        // Inherited from the original resources.
+        disable 'MissingTranslation', 'ExtraTranslation', 'ExpiredTargetSdkVersion', 'OldTargetApi'
+    }
+}
+
+dependencies {
+    // keeps the androidx libraries from pulling in two generations of the Kotlin library
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.20')
+    implementation project(':link')
+    implementation 'androidx.fragment:fragment:1.6.2'
+    implementation 'androidx.viewpager:viewpager:1.0.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+}

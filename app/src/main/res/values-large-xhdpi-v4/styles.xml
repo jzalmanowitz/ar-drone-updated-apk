@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="dashboardLogo">
+        <item name="android:scrollY">0.0dip</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+    <style name="dashboardLabelVersion">
+        <item name="android:textSize">15.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="dashboardButton" parent="@style/dashboardButtonBase">
+        <item name="android:textSize">28.0dip</item>
+        <item name="android:paddingRight">5.0dip</item>
+        <item name="android:paddingBottom">0.0dip</item>
+        <item name="android:lineSpacingExtra">@dimen/dashboard_button_line_spacing</item>
+    </style>
+    <style name="dashboardButton.Error" parent="@style/dashboardButton">
+        <item name="android:textSize">15.0dip</item>
+        <item name="android:textColor">#ff777777</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/dashboard_color_light</item>
+        <item name="android:padding">2.0dip</item>
+        <item name="android:shadowColor">#ffbbbbbb</item>
+        <item name="android:shadowDy">1.0</item>
+        <item name="android:shadowRadius">1.0</item>
+    </style>
+    <style name="InfosTextLarge" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">30.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextMedium" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">21.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextDescription" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">@color/stay_tuned_text_selector</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+        <item name="android:lineSpacingMultiplier">1.33</item>
+    </style>
+    <style name="InfosTextDescription.SuperStable" parent="@style/InfosTextDescription">
+        <item name="android:textSize">@dimen/guest_space_super_stable_description_text_size</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+    </style>
+    <style name="GuestSpaceSwitchButton" parent="@android:style/Widget.DeviceDefault.Button">
+        <item name="android:textSize">@dimen/guest_space_bottom_buttons_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bottom_button_bar_bg</item>
+        <item name="android:paddingLeft">@dimen/guest_space_bottom_buttons_padding</item>
+        <item name="android:paddingRight">@dimen/guest_space_bottom_buttons_padding</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>

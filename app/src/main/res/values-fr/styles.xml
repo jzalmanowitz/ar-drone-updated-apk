@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="InfosTextDescription" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">14.0dip</item>
+        <item name="android:textColor">@color/stay_tuned_text_selector</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+        <item name="android:lineSpacingMultiplier">1.19</item>
+    </style>
+</resources>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="browser_screen_arrow_left_padding">10.0dip</dimen>
+    <dimen name="browser_screen_arrow_right_padding">15.0dip</dimen>
+    <dimen name="browser_screen_bar_right_padding">10.0dip</dimen>
+    <dimen name="dashboard_logo_margin_top">0.0dip</dimen>
+    <dimen name="dashboard_logo_padding_bottom">0.0dip</dimen>
+    <dimen name="dashboard_button_height">105.0dip</dimen>
+    <dimen name="dashboard_button_margin_hor">10.0dip</dimen>
+    <dimen name="dashboard_button_margin_vert">5.0dip</dimen>
+    <dimen name="dashboard_button_line_spacing">8.0dip</dimen>
+    <dimen name="dashboard_label_version_margin_bottom">8.0dip</dimen>
+    <dimen name="dashboard_label_version_margin_left">4.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_text_size">12.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_padding">4.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_height">30.0dip</dimen>
+    <dimen name="guest_space_super_stable_description_text_size">14.0dip</dimen>
+    <dimen name="guest_space_super_stable_description_text_lineSpacingExtra">0.0dip</dimen>
+    <dimen name="hint_screen_progress_padding">4.0dip</dimen>
+    <dimen name="hint_screen_title_height">33.0dip</dimen>
+    <dimen name="hint_screen_title_margin_top">9.0dip</dimen>
+    <dimen name="hint_screen_title_text_size">27.0dip</dimen>
+    <dimen name="hint_screen_description_height">60.0dip</dimen>
+    <dimen name="hint_screen_description_text_size">14.0dip</dimen>
+    <dimen name="hud_top_text_margin_top">6.0dip</dimen>
+    <dimen name="hud_btn_settings_margin_left">120.0dip</dimen>
+    <dimen name="hud_battery_indicator_margin_left">52.0dip</dimen>
+    <dimen name="hud_wifi_indicator_margin_left">170.0dip</dimen>
+    <dimen name="hud_alert_text_size">18.0dip</dimen>
+    <dimen name="hud_alert_text_margin_top">100.0dip</dimen>
+    <dimen name="hud_battery_text_size">15.0dip</dimen>
+    <item type="dimen" name="hud_battery_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <item type="dimen" name="hud_rec_text_size">@dimen/hud_battery_text_size</item>
+    <item type="dimen" name="hud_rec_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <dimen name="hud_rec_text_margin_right">93.0dip</dimen>
+    <dimen name="hud_btn_camera_switch_margin_right">145.0dip</dimen>
+    <dimen name="hud_btn_rec_margin_right">81.0dip</dimen>
+    <dimen name="hud_usb_indicator_margin_right">75.0dip</dimen>
+    <item type="dimen" name="hud_usb_indicator_text_size">@dimen/hud_battery_text_size</item>
+    <dimen name="hud_usb_indicator_text_margin_right">53.0dip</dimen>
+    <item type="dimen" name="hud_usb_indicator_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <dimen name="hud_btn_back_margin_left">4.0dip</dimen>
+    <dimen name="hud_popup_margin_top">50.0dip</dimen>
+    <dimen name="hud_popup_width">380.0dip</dimen>
+    <dimen name="hud_popup_height">75.0dip</dimen>
+    <dimen name="hud_popup_text_size">16.0dip</dimen>
+    <dimen name="hud_joy_margin">25.0dip</dimen>
+    <dimen name="photo_video_bar_text_size">15.0dip</dimen>
+    <dimen name="photo_video_white_separator_width">2.0dip</dimen>
+    <dimen name="photo_video_white_separator_height">20.0dip</dimen>
+    <dimen name="photo_video_white_separator_margin">20.0dip</dimen>
+    <dimen name="photo_video_bottom_bar_height">30.0dip</dimen>
+    <dimen name="photo_video_button_drawable_padding">3.0dip</dimen>
+    <dimen name="photo_video_button_drawable_margin">-20.0dip</dimen>
+    <dimen name="media_screen_thumb_size">80.0dip</dimen>
+    <dimen name="media_screen_thumb_padding">4.0dip</dimen>
+    <dimen name="media_screen_filter_photo_video_width">45.0dip</dimen>
+    <dimen name="media_screen_filter_photo_width">23.0dip</dimen>
+    <dimen name="orange_bar_title_text_size">20.0dip</dimen>
+    <dimen name="orange_bar_title_text_margin">20.0dip</dimen>
+    <dimen name="orange_bar_web_btn_width">30.0dip</dimen>
+    <dimen name="settings_header_height">28.0dip</dimen>
+    <item type="dimen" name="settings_footer_height">@dimen/settings_header_height</item>
+    <dimen name="settings_pager_button_width">20.0dip</dimen>
+    <dimen name="settings_statusbar_button_width">190.0dip</dimen>
+    <dimen name="settings_statusbar_button_text_size">15.0dip</dimen>
+    <dimen name="settings_header_text_size">22.0dip</dimen>
+    <dimen name="settings_text_size">18.0dip</dimen>
+    <dimen name="settings_text_small_size">14.0dip</dimen>
+    <dimen name="settings_vertical_gap">15.0dip</dimen>
+    <dimen name="settings_vertical_gap_small">5.0dip</dimen>
+    <dimen name="settings_hor_gap">10.0dip</dimen>
+    <dimen name="settings_seek_bounds_value_padding">10.0dip</dimen>
+    <dimen name="settings_seek_text_padding_top">3.0dip</dimen>
+    <dimen name="settings_seek_width">250.0dip</dimen>
+    <dimen name="settings_calibration_btn_padding">20.0dip</dimen>
+    <dimen name="settings_calibration_btn_vert_padding">4.0dip</dimen>
+    <item type="dimen" name="settings_edit_network_name_width">@dimen/settings_seek_width</item>
+    <dimen name="settings_section_check_text_size">12.0dip</dimen>
+    <dimen name="settings_section_video_item_width">75.0dip</dimen>
+    <dimen name="settings_section_video_item_height">30.0dip</dimen>
+    <dimen name="settings_section_flip_item_width">65.0dip</dimen>
+    <item type="dimen" name="settings_section_flip_item_height">@dimen/settings_section_video_item_height</item>
+    <dimen name="firmware_curr_step_title_margin_top">55.0dip</dimen>
+    <dimen name="firmware_progress_bar_margin_top">0.0dip</dimen>
+    <dimen name="firmware_message_margin_top">-5.0dip</dimen>
+    <dimen name="firmware_progress_bar_width">200.0dip</dimen>
+    <dimen name="firmware_curr_step_font_size">18.0dip</dimen>
+    <dimen name="firmware_text_font_size">17.0dip</dimen>
+    <dimen name="firmware_steps_font_size">17.0dip</dimen>
+    <dimen name="firmware_steps_vertical_margin">0.0dip</dimen>
+    <dimen name="firmware_steps_margin_bottom">25.0dip</dimen>
+    <dimen name="firmware_steps_margin_left">36.0dip</dimen>
+    <dimen name="theme_seekbar_progress_height">12.0dip</dimen>
+    <dimen name="top_panel_text_margin_left">4.0dip</dimen>
+    <dimen name="top_panel_height">17.0dip</dimen>
+    <dimen name="top_panel_text_size">13.0dip</dimen>
+    <dimen name="default_circle_indicator_radius">3.0dip</dimen>
+    <dimen name="default_circle_indicator_gap">5.0dip</dimen>
+</resources>

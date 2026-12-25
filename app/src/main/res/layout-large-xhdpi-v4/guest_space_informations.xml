@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.viewpager.widget.ViewPager android:id="@id/infoPager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageButton android:id="@id/btnPrev" android:visibility="invisible" android:layout_width="@dimen/settings_pager_button_width" android:layout_height="fill_parent" android:layout_alignParentLeft="true" android:layout_centerVertical="true" style="@style/SettingsNavigationButton.Prev" />
+    <ImageButton android:id="@id/btnNext" android:layout_width="@dimen/settings_pager_button_width" android:layout_height="fill_parent" android:layout_alignParentRight="true" android:layout_centerVertical="true" style="@style/SettingsNavigationButton.Next" />
+</RelativeLayout>

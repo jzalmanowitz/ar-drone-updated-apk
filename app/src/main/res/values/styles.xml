@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="dashboardLogo">
+        <item name="android:scrollY">0.0dip</item>
+        <item name="android:height">55.0dip</item>
+    </style>
+    <style name="dashboardLabelVersion">
+        <item name="android:textSize">15.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="dashboardButtonBase" parent="@android:style/TextAppearance.DeviceDefault.Widget.Button">
+        <item name="android:textColor">#ffffffff</item>
+        <item name="android:gravity">bottom|center|right</item>
+        <item name="android:background">@drawable/dashboard_button</item>
+        <item name="android:singleLine">false</item>
+    </style>
+    <style name="dashboardButton" parent="@style/dashboardButtonBase">
+        <item name="android:textSize">24.0dip</item>
+        <item name="android:paddingRight">3.0dip</item>
+        <item name="android:lineSpacingExtra">@dimen/dashboard_button_line_spacing</item>
+    </style>
+    <style name="dashboardButton.Error" parent="@style/dashboardButton">
+        <item name="android:textSize">13.0dip</item>
+        <item name="android:textColor">#ff777777</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/dashboard_color_light</item>
+        <item name="android:padding">5.0dip</item>
+        <item name="android:shadowColor">#ffbbbbbb</item>
+        <item name="android:shadowDy">1.0</item>
+        <item name="android:shadowRadius">1.0</item>
+    </style>
+    <style name="InfosTextLarge" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">27.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextMedium" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextDescription" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">15.0dip</item>
+        <item name="android:textColor">@color/stay_tuned_text_selector</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+        <item name="android:lineSpacingMultiplier">1.49</item>
+    </style>
+    <style name="InfosTextDescription.SuperStable" parent="@style/InfosTextDescription">
+        <item name="android:textSize">@dimen/guest_space_super_stable_description_text_size</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+    </style>
+    <style name="GuestSpaceSwitchButton" parent="@android:style/Widget.Button">
+        <item name="android:textSize">@dimen/guest_space_bottom_buttons_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bottom_button_bar_bg</item>
+        <item name="android:paddingLeft">@dimen/guest_space_bottom_buttons_padding</item>
+        <item name="android:paddingRight">@dimen/guest_space_bottom_buttons_padding</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="HintTitle" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">@dimen/hint_screen_title_text_size</item>
+        <item name="android:textColor">#ff000000</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="HintTextDescription" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">@dimen/hint_screen_description_text_size</item>
+        <item name="android:textColor">@color/stay_tuned_text_selector</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">5.0dip</item>
+        <item name="android:lineSpacingExtra">@dimen/guest_space_super_stable_description_text_lineSpacingExtra</item>
+        <item name="android:lineSpacingMultiplier">1.33</item>
+    </style>
+    <style name="Theme.Transparent" parent="@android:style/Theme.Dialog">
+        <item name="android:windowBackground">@color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    <style name="titleTextOrangeBar">
+        <item name="android:textSize">@dimen/orange_bar_title_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="PhotoVideoButton" parent="@android:style/Widget.Button">
+        <item name="android:textSize">@dimen/photo_video_bar_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:background">@color/transparent_full</item>
+    </style>
+    <style name="PhotoVideoGreyButton" parent="@style/PhotoVideoButton">
+        <item name="android:background">@color/gray</item>
+    </style>
+    <style name="PhotoVideoActionButton" parent="@style/PhotoVideoButton">
+        <item name="android:textColor">@color/action_bar_selector</item>
+        <item name="android:background">@drawable/black</item>
+    </style>
+    <style name="PhotoVideoText">
+        <item name="android:textSize">@dimen/photo_video_bar_text_size</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:gravity">center</item>
+    </style>
+    <style name="labelSplashScreen">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ffffffff</item>
+    </style>
+    <style name="emergencyText">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#ffff0000</item>
+    </style>
+    <style name="updaterText">
+        <item name="android:textSize">16.0dip</item>
+        <item name="android:textColor">#ffeeeeee</item>
+    </style>
+    <style name="updaterText.bigger" parent="@style/updaterText">
+        <item name="android:textSize">17.0dip</item>
+    </style>
+    <style name="batteryIndicatorText">
+        <item name="android:textSize">16.0dip</item>
+        <item name="android:textColor">#ffffffff</item>
+    </style>
+    <style name="recordButtonText" parent="@style/batteryIndicatorText">
+        <item name="android:textSize">14.0dip</item>
+    </style>
+    <style name="LabelSettings">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="LabelSettings.smaller" parent="@style/LabelSettings">
+        <item name="android:textSize">16.0dip</item>
+    </style>
+    <style name="LabelSettings.Value" parent="@style/LabelSettings">
+        <item name="android:textSize">24.0dip</item>
+    </style>
+    <style name="LabelSettings.Value.Seek" parent="@style/LabelSettings.Value">
+        <item name="android:paddingBottom">5.0dip</item>
+    </style>
+    <style name="LabelSettings.SeekBarEdgeValues" parent="@style/LabelSettings">
+        <item name="android:textSize">14.0dip</item>
+    </style>
+    <style name="RadioButtonSegment" />
+    <style name="RadioButtonSegment.Left" parent="@style/RadioButtonSegment" />
+    <style name="RadioButtonSegment.Middle" parent="@style/RadioButtonSegment" />
+    <style name="RadioButtonSegment.Right" parent="@style/RadioButtonSegment" />
+    <style name="toppanel">
+        <item name="android:textSize">@dimen/top_panel_text_size</item>
+        <item name="android:textColor">#ffff7800</item>
+    </style>
+    <style name="toppanel.text" parent="@style/toppanel">
+        <item name="android:padding">1.0dip</item>
+    </style>
+    <style name="toppanel.button" parent="@style/toppanel">
+        <item name="android:textColor">@color/top_bar_selector</item>
+        <item name="android:clickable">true</item>
+    </style>
+    <style name="SettingsDialog" parent="@style/Theme.Transparent">
+        <item name="android:alwaysDrawnWithCache">true</item>
+    </style>
+    <style name="TopBarButton" parent="@android:style/Widget.ImageButton" />
+    <style name="TopBarButton.Dark" parent="@style/TopBarButton">
+        <item name="android:background">@color/panel_dark_button_bg</item>
+    </style>
+    <style name="TopBarButton.Dark.Back" parent="@style/TopBarButton.Dark">
+        <item name="android:src">@drawable/btn_back_arrow</item>
+    </style>
+    <style name="TopBarTitleBase" parent="@android:style/Widget.TextView">
+        <item name="android:textColor">@color/top_bar_title</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="TopBarTitle" parent="@style/TopBarTitleBase">
+        <item name="android:textSize">@dimen/settings_header_text_size</item>
+    </style>
+    <style name="BottomBarButton" parent="@android:style/Widget.Button">
+        <item name="android:textSize">@dimen/settings_statusbar_button_text_size</item>
+        <item name="android:textColor">@color/text_color_light</item>
+        <item name="android:background">@drawable/bottom_button_bar_bg</item>
+        <item name="android:padding">4.0dip</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="SettingsNavigationButton" parent="@android:style/Widget.ImageButton">
+        <item name="android:background">@null</item>
+    </style>
+    <style name="SettingsNavigationButton.Prev" parent="@style/SettingsNavigationButton">
+        <item name="android:src">@drawable/arrow_left_orange</item>
+    </style>
+    <style name="SettingsNavigationButton.Next" parent="@style/SettingsNavigationButton">
+        <item name="android:src">@drawable/arrow_right_orange</item>
+    </style>
+    <style name="SettingsCheckBox" parent="@android:style/Widget.CompoundButton.CheckBox">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+        <item name="android:background">@drawable/checkbox_bg</item>
+        <item name="android:button">@drawable/checkbox</item>
+    </style>
+    <style name="SettingsButton" parent="@android:style/Widget.Button">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+        <item name="android:textColor">@drawable/settings_button</item>
+        <item name="android:background">@drawable/button_color</item>
+        <item name="android:paddingLeft">@dimen/settings_calibration_btn_padding</item>
+        <item name="android:paddingTop">@dimen/settings_calibration_btn_vert_padding</item>
+        <item name="android:paddingRight">@dimen/settings_calibration_btn_padding</item>
+        <item name="android:paddingBottom">@dimen/settings_calibration_btn_vert_padding</item>
+    </style>
+    <style name="SettingsEditText" parent="@android:style/Widget.EditText">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/edit_field</item>
+    </style>
+    <style name="ProgressBar" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_bar</item>
+    </style>
+    <style name="SettingsSeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:textSize">10.0dip</item>
+        <item name="android:textColor">#ffffffff</item>
+        <item name="android:paddingLeft">2.0dip</item>
+        <item name="android:paddingRight">2.0dip</item>
+        <item name="android:maxHeight">@dimen/theme_seekbar_progress_height</item>
+        <item name="android:progressDrawable">@drawable/seek_bar</item>
+        <item name="android:minHeight">@dimen/theme_seekbar_progress_height</item>
+        <item name="android:thumb">@drawable/scroll_btn</item>
+        <item name="android:thumbOffset">2.0dip</item>
+        <item name="textPaddingTop">@dimen/settings_seek_text_padding_top</item>
+    </style>
+    <style name="TextView" parent="@android:style/Widget.TextView">
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_color</item>
+    </style>
+    <style name="SettingsTextView" parent="@style/TextView">
+        <item name="android:textSize">@dimen/settings_text_size</item>
+        <item name="android:textColor">@color/settings_text_color</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:gravity">center|right</item>
+        <item name="android:lines">1</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="SettingsTextView.Value" parent="@style/SettingsTextView">
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="SettingsTextView.Small" parent="@style/SettingsTextView">
+        <item name="android:textSize">@dimen/settings_text_small_size</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+    <style name="FirmwareUpdateText">
+        <item name="android:textColor">@color/firmware_update_text_color</item>
+    </style>
+    <style name="HudPopupText">
+        <item name="android:textSize">@dimen/hud_popup_text_size</item>
+        <item name="android:textColor">@color/hud_popup_text_color</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+    <style name="RemoteScreenText">
+        <item name="android:textSize">14.0dip</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_width">fill_parent</item>
+        <item name="android:layout_height">fill_parent</item>
+    </style>
+    <style name="MediaGallery.FilterButton" parent="@android:style/Widget.CompoundButton.RadioButton">
+        <item name="android:background">@null</item>
+    </style>
+    <style name="MediaGallery.FilterPhotoVideo" parent="@style/MediaGallery.FilterButton">
+        <item name="android:button">@drawable/rbtn_photo_video</item>
+        <item name="android:width">@dimen/media_screen_filter_photo_video_width</item>
+    </style>
+    <style name="MediaGallery.FilterPhoto" parent="@style/MediaGallery.FilterButton">
+        <item name="android:button">@drawable/rbtn_photo</item>
+        <item name="android:width">@dimen/media_screen_filter_photo_width</item>
+    </style>
+    <style name="MediaGallery.FilterVideo" parent="@style/MediaGallery.FilterButton">
+        <item name="android:button">@drawable/rbtn_video</item>
+        <item name="android:width">@dimen/media_screen_filter_photo_width</item>
+    </style>
+    <style name="FreeFlightBase" parent="@android:style/Theme.Light" />
+    <style name="ARDroneDashboard.Label" parent="@android:style/TextAppearance.Widget.TextView" />
+    <style name="FreeFlightTheme" parent="@style/FreeFlightBase">
+        <item name="android:buttonStyle">@style/SettingsButton</item>
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:checkboxStyle">@style/SettingsCheckBox</item>
+        <item name="android:editTextStyle">@style/SettingsEditText</item>
+        <item name="android:textViewStyle">@style/TextView</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="viewPagerIndicatorStyle">@style/ViewPagerIndicatorStyle</item>
+    </style>
+    <style name="FreeFlightTheme.HudScreen" parent="@style/FreeFlightTheme">
+        <item name="android:windowBackground">@null</item>
+    </style>
+    <style name="FreeFlightTheme.SettingsScreen" parent="@style/FreeFlightTheme">
+        <item name="android:windowBackground">@color/transparent</item>
+        <item name="android:progressBarStyle">@style/ProgressBar</item>
+        <item name="android:seekBarStyle">@style/SettingsSeekBar</item>
+        <item name="android:textViewStyle">@style/SettingsTextView</item>
+        <item name="android:windowSoftInputMode">adjustNothing|stateUnchanged</item>
+    </style>
+    <style name="FreeFlightTheme.FirmwareUpdateScreen" parent="@style/FreeFlightTheme">
+        <item name="android:progressBarStyle">@style/ProgressBar</item>
+        <item name="android:textViewStyle">@style/FirmwareUpdateText</item>
+    </style>
+    <style name="FreeFlightTheme.Dashboard" parent="@style/FreeFlightTheme">
+        <item name="android:windowBackground">@drawable/ff2_flying_drone</item>
+    </style>
+    <style name="FreeFlightTheme.TipsScreen" parent="@style/FreeFlightTheme" />
+    <style name="FreeFlightTheme.VideoScreen" parent="@style/FreeFlightTheme">
+        <item name="android:windowBackground">@color/black</item>
+    </style>
+    <style name="FreeFlightTheme.BrowserScreen" parent="@style/FreeFlightTheme">
+        <item name="android:buttonStyle">@android:style/Widget.Button</item>
+        <item name="android:animateLayoutChanges">false</item>
+    </style>
+    <style name="FreeFlight.SplashScreen" parent="@style/FreeFlightBase">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:background">@color/black</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+    <style name="ViewPagerIndicatorStyle">
+        <item name="color">@color/default_circle_indicator_color</item>
+        <item name="activeColor">@color/default_circle_indicator_active_color</item>
+        <item name="radius">@dimen/default_circle_indicator_radius</item>
+        <item name="gap">@dimen/default_circle_indicator_gap</item>
+    </style>
+</resources>

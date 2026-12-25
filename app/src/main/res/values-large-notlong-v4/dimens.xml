@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="hud_top_text_margin_top">9.0dip</dimen>
+    <dimen name="hud_btn_settings_margin_left">151.0dip</dimen>
+    <dimen name="hud_battery_indicator_margin_left">65.0dip</dimen>
+    <dimen name="hud_wifi_indicator_margin_left">201.0dip</dimen>
+    <dimen name="hud_alert_text_size">20.0dip</dimen>
+    <dimen name="hud_alert_text_margin_top">86.0dip</dimen>
+    <dimen name="hud_battery_text_size">19.0dip</dimen>
+    <item type="dimen" name="hud_battery_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <item type="dimen" name="hud_rec_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <dimen name="hud_rec_text_margin_right">123.0dip</dimen>
+    <dimen name="hud_btn_camera_switch_margin_right">145.0dip</dimen>
+    <dimen name="hud_btn_rec_margin_right">86.0dip</dimen>
+    <dimen name="hud_usb_indicator_margin_right">98.0dip</dimen>
+    <dimen name="hud_usb_indicator_text_margin_right">71.0dip</dimen>
+    <item type="dimen" name="hud_usb_indicator_text_margin_top">@dimen/hud_top_text_margin_top</item>
+    <dimen name="hud_btn_back_margin_left">5.0dip</dimen>
+    <dimen name="hud_popup_margin_top">76.0dip</dimen>
+    <dimen name="hud_popup_width">332.0dip</dimen>
+    <dimen name="hud_popup_height">77.0dip</dimen>
+    <dimen name="hud_popup_text_size">20.0dip</dimen>
+    <dimen name="hud_joy_margin">40.0dip</dimen>
+</resources>

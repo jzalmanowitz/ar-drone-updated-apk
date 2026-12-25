@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/holder" android:alwaysDrawnWithCache="true" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/header_preferences" android:layout_width="fill_parent" android:layout_height="wrap_content" layout="@layout/incl_status_bar" />
+    <include android:id="@id/navigation_bar" android:layout_width="fill_parent" android:layout_height="@dimen/settings_header_height" layout="@layout/incl_action_bar" />
+    <GridView android:id="@id/grid" android:background="@android:color/white" android:padding="3.0dip" android:layout_width="wrap_content" android:layout_height="0.0dip" android:listSelector="@null" android:stretchMode="columnWidth" android:numColumns="6" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/llayBrowseBar" android:background="@drawable/black" android:layout_width="fill_parent" android:layout_height="@dimen/photo_video_bottom_bar_height" android:splitMotionEvents="false">
+        <TextView android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/orange_bar_title_text_margin" android:text="@string/sort" android:lineSpacingExtra="0.0dip" android:lineSpacingMultiplier="1.0" style="@style/PhotoVideoText" />
+        <RadioGroup android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/filter" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <RadioButton android:id="@id/rbtn_all" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/photo_video_white_separator_margin" android:layout_marginRight="@dimen/photo_video_white_separator_margin" android:checked="true" style="@style/MediaGallery.FilterPhotoVideo" />
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="@dimen/photo_video_white_separator_width" android:layout_height="@dimen/photo_video_white_separator_height" android:src="@color/white" android:scaleType="fitXY" />
+            <RadioButton android:layout_gravity="center_vertical" android:id="@id/rbtn_images" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/photo_video_white_separator_margin" android:layout_marginRight="@dimen/photo_video_white_separator_margin" style="@style/MediaGallery.FilterPhoto" />
+            <ImageView android:layout_gravity="center_vertical" android:layout_width="@dimen/photo_video_white_separator_width" android:layout_height="@dimen/photo_video_white_separator_height" android:src="@color/white" android:scaleType="fitXY" />
+            <RadioButton android:layout_gravity="center_vertical" android:id="@id/rbtn_videos" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/photo_video_white_separator_margin" android:layout_marginRight="@dimen/photo_video_white_separator_margin" style="@style/MediaGallery.FilterVideo" />
+        </RadioGroup>
+        <Button android:id="@id/btnEdit" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/edit" style="@style/PhotoVideoGreyButton" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/llayEditBar" android:background="@drawable/black" android:layout_width="fill_parent" android:layout_height="@dimen/photo_video_bottom_bar_height" android:splitMotionEvents="false">
+        <Button android:id="@id/btnSelectClear" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/select_all" style="@style/PhotoVideoGreyButton" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <Button android:id="@id/btnDelete" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginRight="@dimen/photo_video_button_drawable_margin" android:text="@string/delete" android:drawableLeft="@drawable/btn_delete" android:drawablePadding="@dimen/photo_video_button_drawable_padding" style="@style/PhotoVideoActionButton" />
+        <Button android:id="@id/btnCancel" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginRight="@dimen/photo_video_button_drawable_margin" android:text="@string/cancel_capit" android:drawableLeft="@drawable/btn_cancel" android:drawablePadding="@dimen/photo_video_button_drawable_padding" style="@style/PhotoVideoActionButton" />
+    </LinearLayout>
+</LinearLayout>

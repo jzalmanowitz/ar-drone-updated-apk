@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="dashboardLogo">
+        <item name="android:scrollY">0.0dip</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+    <style name="dashboardLabelVersion">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="dashboardButton" parent="@style/dashboardButtonBase">
+        <item name="android:textSize">38.0dip</item>
+        <item name="android:paddingRight">6.0dip</item>
+        <item name="android:paddingBottom">0.0dip</item>
+        <item name="android:lineSpacingExtra">@dimen/dashboard_button_line_spacing</item>
+    </style>
+    <style name="dashboardButton.Error" parent="@style/dashboardButton">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ff777777</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/dashboard_color_light</item>
+        <item name="android:padding">4.0dip</item>
+        <item name="android:shadowColor">#ffbbbbbb</item>
+        <item name="android:shadowDy">1.0</item>
+        <item name="android:shadowRadius">1.0</item>
+    </style>
+    <style name="InfosTextLarge" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">48.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextMedium" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">33.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="InfosTextDescription" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">26.0dip</item>
+        <item name="android:textColor">@color/stay_tuned_text_selector</item>
+        <item name="android:lineSpacingMultiplier">1.33</item>
+    </style>
+    <style name="InfosTextDescription.SuperStable" parent="@style/InfosTextDescription">
+        <item name="android:textSize">@dimen/guest_space_super_stable_description_text_size</item>
+    </style>
+    <style name="labelSplashScreen">
+        <item name="android:textSize">22.0dip</item>
+        <item name="android:textColor">#ffffffff</item>
+    </style>
+    <style name="emergencyText">
+        <item name="android:textSize">18.0dip</item>
+        <item name="android:textColor">#ffff0000</item>
+    </style>
+    <style name="updaterText">
+        <item name="android:textSize">14.0dip</item>
+        <item name="android:textColor">#ffeeeeee</item>
+    </style>
+    <style name="updaterText.bigger" parent="@style/updaterText">
+        <item name="android:textSize">16.0dip</item>
+    </style>
+    <style name="LabelSettings">
+        <item name="android:textSize">16.0dip</item>
+        <item name="android:textColor">#ff000000</item>
+    </style>
+    <style name="LabelSettings.smaller" parent="@style/LabelSettings">
+        <item name="android:textSize">14.0dip</item>
+    </style>
+    <style name="LabelSettings.Value" parent="@style/LabelSettings">
+        <item name="android:textSize">21.0dip</item>
+    </style>
+    <style name="LabelSettings.Value.Seek" parent="@style/LabelSettings.Value">
+        <item name="android:paddingBottom">7.0dip</item>
+    </style>
+    <style name="LabelSettings.SeekBarEdgeValues" parent="@style/LabelSettings">
+        <item name="android:textSize">13.0dip</item>
+    </style>
+    <style name="toppanel">
+        <item name="android:textSize">8.0pt</item>
+        <item name="android:textColor">#ffff7800</item>
+        <item name="android:paddingLeft">8.0dip</item>
+        <item name="android:paddingTop">0.0dip</item>
+        <item name="android:paddingRight">8.0dip</item>
+        <item name="android:paddingBottom">0.0dip</item>
+    </style>
+    <style name="batteryIndicatorText.xlarge" parent="@style/batteryIndicatorText">
+        <item name="android:textSize">19.0dip</item>
+    </style>
+    <style name="recordButtonText.xlarge" parent="@style/recordButtonText">
+        <item name="android:textSize">19.0dip</item>
+    </style>
+</resources>

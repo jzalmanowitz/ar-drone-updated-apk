@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/top_bar_background" android:layout_width="fill_parent" android:layout_height="@dimen/settings_header_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageButton android:id="@id/btn_back_home" android:layout_width="wrap_content" android:layout_height="fill_parent" style="@style/TopBarButton.Dark.Back" />
+    <TextView android:gravity="center" android:id="@id/txt_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ar_drone_update" android:layout_centerHorizontal="true" android:layout_centerVertical="true" style="@style/TopBarTitle" />
+    <Button android:id="@id/btnShare" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/share_capit" android:drawableLeft="@drawable/btn_share" android:drawablePadding="@dimen/photo_video_button_drawable_padding" android:layout_alignParentRight="true" style="@style/PhotoVideoActionButton" />
+    <LinearLayout android:id="@id/webButtons" android:background="@color/white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_alignParentTop="true" android:layout_alignParentRight="true">
+        <ImageButton android:id="@id/btnGoBack" android:visibility="visible" android:layout_width="@dimen/orange_bar_web_btn_width" android:layout_height="fill_parent" android:layout_marginRight="4.0dip" android:src="@drawable/ff2_arrow_left" style="@style/TopBarButton.Dark.Back" />
+        <ImageButton android:id="@id/btnGoForward" android:visibility="visible" android:layout_width="@dimen/orange_bar_web_btn_width" android:layout_height="fill_parent" android:src="@drawable/ff2_arrow_right" style="@style/TopBarButton.Dark.Back" />
+    </LinearLayout>
+</RelativeLayout>

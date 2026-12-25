@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="guest_space_bottom_buttons_text_size">20.0dip</dimen>
+    <dimen name="guest_space_bottom_buttons_padding">0.0dip</dimen>
+    <dimen name="guest_space_super_stable_description_text_size">31.0dip</dimen>
+    <dimen name="settings_statusbar_button_width">380.0dip</dimen>
+    <dimen name="settings_statusbar_button_text_size">24.0dip</dimen>
+</resources>

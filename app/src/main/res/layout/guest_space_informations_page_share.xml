@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:id="@id/page1" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/imageView1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/guest5" android:scaleType="centerCrop" android:layout_alignParentLeft="true" android:layout_alignParentTop="true" />
+    <TextView android:id="@id/textView2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="220.0dip" android:text="@string/Share" android:layout_centerInParent="true" android:layout_centerVertical="true" style="@style/InfosTextLarge" />
+    <TextView android:textAppearance="?android:textAppearanceLarge" android:id="@id/textView3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-4.0dip" android:text="@string/with_the_pilot_community" android:layout_below="@id/textView2" android:layout_alignLeft="@id/textView2" style="@style/InfosTextMedium" />
+    <ImageView android:id="@id/imageView2" android:paddingBottom="1.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:src="@drawable/ff2_guest_space_orange_bar" android:scaleType="fitXY" android:adjustViewBounds="false" android:layout_below="@id/textView3" android:layout_alignLeft="@id/textView3" />
+    <TextView android:id="@id/textView1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guest_share_description" android:layout_below="@id/imageView2" android:layout_alignLeft="@id/imageView2" style="@style/InfosTextDescription" />
+</RelativeLayout>
