@@ -95,6 +95,29 @@ public class DroneLinkTest extends LinkTestBase {
         assertEquals(1, drone.takeOffs);
     }
 
+    /** Firmware 2.4.8 was seen to report 7 for taking off and 9 for landing, one more than Parrot's documentation. */
+    @Test
+    public void understandsTheStateNumbersOfRealFirmware() throws Exception {
+        open("2.4.8");
+        press();
+        await("flying", () -> drone.startBit && link.navdata().isAirborne());
+        for (int state : new int[] {7, 4, 10, 3}) {
+            drone.controlState = state;
+            await("state " + state, () -> link.navdata().controlState == state);
+            Thread.sleep(150);
+            assertTrue("must stay in the air in state " + state, drone.startBit && link.flight().isStartRequested());
+        }
+        press();
+        await("land command", () -> !drone.startBit);
+        drone.controlState = 9;
+        drone.vision = false;
+        await("landing", () -> link.navdata().controlState == 9 && !link.navdata().has(DroneState.VISION));
+        Thread.sleep(300);
+        assertEquals("no camera warning while landing", 0, AlertCode.of(link.navdata(), false, false, false));
+        assertTrue("still landing", !drone.startBit && !link.flight().isStartRequested());
+        assertEquals(1, drone.takeOffs);
+    }
+
     @Test
     public void settingsReachTheDrone() throws Exception {
         open("2.4.8");

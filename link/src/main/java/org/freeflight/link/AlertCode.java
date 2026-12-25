@@ -30,7 +30,7 @@ public final class AlertCode {
         if (videoLost) return VIDEO_CONNECTION;
         if (n.has(DroneState.VBAT_LOW)) return 14;
         if (n.has(DroneState.ULTRASOUND_DEAF)) return 15;
-        if (!n.has(DroneState.VISION) && n.isAirborne() && n.controlState != 6 && n.controlState != 8) return 16;
+        if (!n.has(DroneState.VISION) && (n.controlState == 3 || n.controlState == 4)) return 16;
         return NONE;
     }
 }

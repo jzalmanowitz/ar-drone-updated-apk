@@ -14,7 +14,11 @@ public final class Navdata {
     public final int sequence;
     /** False while the drone only sends the bare state word (bootstrap). */
     public final boolean hasDemo;
-    /** Major control state: 2 landed, 3 flying, 4 hovering, 6 taking off, 8 landing... */
+    /**
+     * Major control state: 2 landed, 3 flying, 4 hovering. According to Parrot's SDK 6 is taking off, 7 moving to a
+     * fixed point, 8 landing and 9 flipping, but an AR.Drone 2 with firmware 2.4.8 reported 7 for the whole take-off
+     * and 9 for the landing. Nothing may depend on which of the numbers from 6 up it is.
+     */
     public final int controlState;
     public final int batteryPercent;
     /** Seconds of recording left on the USB key, or -1 when not reported. */
@@ -84,6 +88,6 @@ public final class Navdata {
 
     /** Anything between lift-off and touch-down, take-off and landing manoeuvres included. */
     public boolean isAirborne() {
-        return controlState == 3 || controlState == 4 || (controlState >= 6 && controlState <= 9);
+        return controlState == 3 || controlState == 4 || controlState >= 6;
     }
 }

@@ -4,8 +4,9 @@ import java.util.function.Consumer;
 
 /** Describes in words what changes in the drone's state, for a log that explains a flight afterwards. */
 public final class FlightJournal {
+    /** From 6 up as a real AR.Drone 2 uses them, which is not what the SDK says: see Navdata.controlState. */
     private static final String[] CONTROL_STATES = {"default", "starting up", "landed", "flying", "hovering", "test",
-            "taking off", "moving to a fixed point", "landing", "flipping"};
+            "taking off (6)", "taking off (7)", "landing (8)", "landing (9)", "flipping (10)"};
     private static final String[] ALERTS = {"none", "no connection to the drone", "waiting for the drone to start",
             "EMERGENCY: propeller blocked or crash (cut-out)", "EMERGENCY: motor problem", "EMERGENCY: camera",
             "EMERGENCY: sensor board watchdog", "EMERGENCY: sensor board version", "EMERGENCY: tilted too far",

@@ -40,6 +40,7 @@ public final class FakeDrone implements AutoCloseable {
     volatile boolean startBit;
     volatile boolean selectBit;
     volatile int controlState = 2;
+    volatile boolean vision = true;
     volatile int battery = 77;
     volatile int lastAtSequence;
     volatile int takeOffs;
@@ -249,7 +250,7 @@ public final class FakeDrone implements AutoCloseable {
     }
 
     byte[] navdata() {
-        int state = DroneState.VISION | DroneState.CAMERA_READY | DroneState.PIC_VERSION_OK | DroneState.VIDEO_THREAD_ON;
+        int state = (vision ? DroneState.VISION : 0) | DroneState.CAMERA_READY | DroneState.PIC_VERSION_OK | DroneState.VIDEO_THREAD_ON;
         state |= bootstrap ? DroneState.NAVDATA_BOOTSTRAP : 0;
         state |= ack ? DroneState.COMMAND_ACK : 0;
         state |= startBit ? DroneState.USER_FEEDBACK_START : 0;
