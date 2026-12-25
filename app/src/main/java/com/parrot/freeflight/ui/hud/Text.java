@@ -16,14 +16,14 @@ import javax.microedition.khronos.opengles.GL10;
 public class Text extends Sprite {
     public static final int INVISIBLE = 0;
     public static final int VISIBLE = 1;
-    private boolean blink;
+    private volatile boolean blink;
     private Paint paint;
     private long prevNano;
     private Resources res;
     private GLSprite sprite;
-    private String text;
-    private boolean updateTexture;
-    private int visibility;
+    private volatile String text;
+    private volatile boolean updateTexture;
+    private volatile int visibility;
 
     public Text(Context context, String text, Sprite.Align alignment) {
         super(alignment);
@@ -69,10 +69,10 @@ public class Text extends Sprite {
     @Override
     public void draw(GL10 gl) {
         if (this.updateTexture) {
+            this.updateTexture = false; // first, so that a text set while drawing is not lost
             Bitmap bitmap = createBitmapToRender();
             this.sprite.updateTexture(this.res, bitmap);
             layout(this.surfaceWidth, this.surfaceHeight);
-            this.updateTexture = false;
         }
         if (this.blink) {
             long nano = System.currentTimeMillis();

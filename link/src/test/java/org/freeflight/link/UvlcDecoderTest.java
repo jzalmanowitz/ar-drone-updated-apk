@@ -14,7 +14,7 @@ public class UvlcDecoderTest {
         int at(int x, int y);
     }
 
-    private static byte[] load(String name) throws Exception {
+    static byte[] load(String name) throws Exception {
         try (InputStream in = UvlcDecoderTest.class.getResourceAsStream("/" + name)) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] b = new byte[4096];

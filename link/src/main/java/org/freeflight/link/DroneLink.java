@@ -574,7 +574,7 @@ public final class DroneLink {
                         s.send(new DatagramPacket(new byte[] {1}, 1, host, ep.video));
                         continue;
                     }
-                    YuvFrame f = decoder.decode(buf, packet.getLength());
+                    YuvFrame f = decoder.decode(buf, newestWaiting(s, packet));
                     if (f != null) {
                         onFrame();
                         if (ready && !videoPaused) {
@@ -586,6 +586,27 @@ public final class DroneLink {
                 pause(300);
             }
         }
+    }
+
+    /**
+     * Every picture of the first drone is complete in itself, so a phone that falls behind can skip to the latest one
+     * instead of showing the pilot the past. Returns the length of the picture that is in the packet afterwards.
+     */
+    private static int newestWaiting(DatagramSocket s, DatagramPacket packet) throws IOException {
+        int length = packet.getLength();
+        s.setSoTimeout(1);
+        try {
+            for (int i = 0; i < 200; i++) {
+                packet.setLength(packet.getData().length);
+                s.receive(packet);
+                length = packet.getLength();
+            }
+        } catch (java.net.SocketTimeoutException nothingWaiting) {
+            // the packet still holds the last picture received
+        } finally {
+            s.setSoTimeout(1000);
+        }
+        return length;
     }
 
     private void onFrame() {

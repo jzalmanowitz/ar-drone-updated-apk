@@ -13,6 +13,7 @@ public abstract class LinkTestBase {
     final AtomicInteger connected = new AtomicInteger();
     final AtomicInteger ready = new AtomicInteger();
     final AtomicInteger h264 = new AtomicInteger();
+    volatile java.util.function.Consumer<YuvFrame> onPicture = f -> { };
 
     void open(String version) throws Exception {
         drone = new FakeDrone(version, 0);
@@ -38,6 +39,7 @@ public abstract class LinkTestBase {
 
             @Override
             public void onYuv(YuvFrame frame) {
+                onPicture.accept(frame);
             }
         });
         link.start();

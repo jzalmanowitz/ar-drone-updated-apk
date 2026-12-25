@@ -138,6 +138,28 @@ public class DroneLinkTest extends LinkTestBase {
         await("video", () -> h264.get() > 3 && link.isVideoAvailable());
     }
 
+    @Test
+    public void aSlowPhoneSkipsToTheNewestPictureOfDrone1() throws Exception {
+        java.util.List<Integer> widths = new java.util.concurrent.CopyOnWriteArrayList<>();
+        java.util.concurrent.CountDownLatch busy = new java.util.concurrent.CountDownLatch(1);
+        onPicture = f -> {
+            widths.add(f.width);
+            try {
+                busy.await(); // the phone is stuck with the first picture
+            } catch (InterruptedException ignored) {
+            }
+        };
+        open("1.11.5");
+        drone.video = UvlcDecoderTest.load("uvlc_176x144.bin");
+        await("first picture", () -> widths.size() == 1);
+        Thread.sleep(500); // more small pictures pile up
+        drone.video = UvlcDecoderTest.load("uvlc_320x240.bin");
+        Thread.sleep(300);
+        busy.countDown();
+        await("next picture", () -> widths.size() > 1);
+        assertEquals("the old pictures are skipped", 320, (int) widths.get(1));
+    }
+
     static byte[] pave(int number, int slices, int slice, byte[] payload) {
         ByteBuffer b = ByteBuffer.allocate(76 + payload.length).order(ByteOrder.LITTLE_ENDIAN);
         b.put(new byte[] {'P', 'a', 'V', 'E', 3, 4}).putShort((short) 76).putInt(payload.length);
